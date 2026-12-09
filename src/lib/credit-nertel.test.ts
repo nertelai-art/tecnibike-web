@@ -15,7 +15,7 @@ describe('enllaç de crèdit a Nertel', () => {
   it('diu que la visita ve del peu de la web de Tecnibike, en tots els idiomes', () => {
     for (const locale of routing.locales) {
       const params = new URL(enllacCreditNertel(locale)).searchParams;
-      expect(params.get('utm_source')).toBe('tecnibike-web.vercel.app');
+      expect(params.get('utm_source')).toBe('tecnibike.es');
       expect(params.get('utm_medium')).toBe('credit');
     }
   });

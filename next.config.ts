@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 import maplibre from 'maplibre-gl/package.json' with { type: 'json' };
+import { REDIRECCIONS_WEB_ANTIGA } from './src/lib/adreces-antigues';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -21,6 +22,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
+  },
+  // Les pàgines de la web antiga de tecnibike.es, cap a les noves (vegeu src/lib/adreces-antigues.ts).
+  async redirects() {
+    return REDIRECCIONS_WEB_ANTIGA;
   },
 };
 
