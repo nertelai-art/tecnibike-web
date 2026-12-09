@@ -775,5 +775,11 @@
     "titol": "Privacy policy",
     "actualitzada": "Last updated on {data}.",
     "tornar": "Back to home"
+  },
+  "avisLegalPagina": {
+    "titol": "Legal notice"
+  },
+  "galetesPagina": {
+    "titol": "Cookie policy"
   }
 }

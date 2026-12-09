@@ -222,8 +222,11 @@ Versions que **no** són l'última, i per què:
     Vercel d'aquell commit ha acabat bé; llavors fusiona a `main` amb `--no-ff`
     («release: vX.Y.Z»), hi posa l'etiqueta `vX.Y.Z` i torna `developer` al mateix punt. No construeix
     res ni força res.
-- Vercel: projecte `tecnibike-web` (equip nertelai-7298's projects), amb l'avatar TCNBK. URL:
-  https://tecnibike-web.vercel.app. El primer desplegament (en importar, 23-10-2026) és de producció.
+- Vercel: projecte `tecnibike-web` (equip nertelai-7298's projects), amb l'avatar del ciclista. URL:
+  https://tecnibike-web.vercel.app. **Domini del client** (afegit el 9-12-2026): `www.tecnibike.es` és el de producció i
+  `tecnibike.es` hi redirigeix (308). Les DNS són a Hostalia (el client): `@` A `216.150.1.1` i `216.150.16.1`, `www` CNAME
+  `552632d8cabd2062.vercel-dns-016.com`; el correu (MX `mx.tecnibike.es` i l'SPF) no es toca. Les adreces de la web
+  antiga (WordPress, en castellà) redirigeixen a les noves (`src/lib/adreces-antigues.ts`, a `next.config.ts`). El primer desplegament (en importar, 23-10-2026) és de producció.
 - **Producció = `main`.** Vercel desplega a producció cada canvi de `main` i fa previsualitzacions
   de `developer` (i de qualsevol altra branca). L'«Ignored Build Step» és «Automatic». Publicar a
   producció és, doncs, fer una release amb el flux, i només quan l’usuari ho digui, cada vegada.
@@ -244,7 +247,10 @@ Versions que **no** són l'última, i per què:
   Les de les categories són de Wikimedia Commons amb crèdits al peu (`src/content/equipament.ts`):
   en canviar-les, treu-ne els crèdits.
 - Logo bo de SiS (la web antiga hi tenia el de Shimano Index System; ara surt el nom en text).
-- Pàgines legals pròpies (ara enllacen a les de la web antiga), galetes i 404 pròpia.
+- Avís legal, privacitat i galetes ja són pàgines pròpies (`src/content/legal.ts`, `privacitat.ts`): les ha de revisar
+  l'assessor de Tecnibike, i a l'avís legal hi falten les dades del Registre Mercantil (la web antiga tampoc les tenia).
+  La web només posa la galeta de l'idioma (`NEXT_LOCALE`), i per això no hi ha bàner: si s'hi afegeix analítica, cal.
+  Falta la 404 pròpia.
 - Posar la clau de la botiga a Vercel (la connexió ja és feta i provada contra una API falsa, no
   contra la real) i els avisos per correu i WhatsApp. El mòdul de lloguer per
   unitats, el pagament i la signatura són feina de la plataforma (guia a `docs/`).

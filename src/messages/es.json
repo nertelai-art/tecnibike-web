@@ -775,5 +775,11 @@
     "titol": "Política de privacidad",
     "actualitzada": "Actualizada el {data}.",
     "tornar": "Volver al inicio"
+  },
+  "avisLegalPagina": {
+    "titol": "Aviso legal"
+  },
+  "galetesPagina": {
+    "titol": "Política de cookies"
   }
 }

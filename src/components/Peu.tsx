@@ -113,13 +113,13 @@ export async function Peu() {
         <ul className={styles.legal}>
           <li>{t('drets', { any: 2026 })}</li>
           <li>
-            <a href="https://tecnibike.es/aviso-legal/">{t('legal')}</a>
+            <Link href="/avis-legal">{t('legal')}</Link>
           </li>
           <li>
             <Link href="/privacitat">{t('privacitat')}</Link>
           </li>
           <li>
-            <a href="https://tecnibike.es/politica-de-cookies/">{t('galetes')}</a>
+            <Link href="/galetes">{t('galetes')}</Link>
           </li>
           <li>
             <Link href="/credits">{t('credits')}</Link>
