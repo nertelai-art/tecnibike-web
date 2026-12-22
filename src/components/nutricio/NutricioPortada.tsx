@@ -13,8 +13,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { nomSabor as nomSaborDe } from '@/lib/nom-traduit';
-import { useSearchParams } from 'next/navigation';
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { Link } from '@/i18n/navigation';
 import { MARQUES } from '@/content/marques';
 import { colorSabor, descripcioDe, destacats, imatgeDe, ORDRE_MARQUES, temaDe } from '@/content/nutricio';
@@ -58,13 +57,20 @@ type Props = {
   ambReserva: boolean;
 };
 
-/** Amb la marca de l'adreça (`?marca=…`). Va dins d'un `<Suspense>` amb `NutricioContingut` de reserva. */
+const senseAvisos = () => () => {};
+const marcaDeLAdreca = () => new URLSearchParams(window.location.search).get('marca');
+
+/**
+ * Amb la marca de l'adreça (`?marca=…`). Al servidor no se sap i surten totes. No es fa servir
+ * `useSearchParams`: vol un `<Suspense>`, i en hidratar es tornava a crear tota la pàgina encara que
+ * l'adreça no portés cap marca (el text principal es pintava dues vegades).
+ */
 export function NutricioPortada(props: Props) {
-  const demanada = useSearchParams().get('marca');
+  const demanada = useSyncExternalStore(senseAvisos, marcaDeLAdreca, () => null);
   return <NutricioContingut key={demanada ?? ''} {...props} marcaInicial={demanada} />;
 }
 
-export function NutricioContingut({ productes, ambReserva, marcaInicial = null }: Props & { marcaInicial?: string | null }) {
+function NutricioContingut({ productes, ambReserva, marcaInicial = null }: Props & { marcaInicial?: string | null }) {
   const t = useTranslations('nutricio');
   const tb = useTranslations('botigaCategoria');
   const te = useTranslations('equipament');
