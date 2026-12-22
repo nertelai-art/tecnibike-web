@@ -204,6 +204,14 @@ Versions que **no** són l'última, i per què:
   tornaven 403) i pinten el logo. Una prova obliga que cada marca que no és de nutrició tingui fitxa.
 - **On som:** mapa MapLibre de la botiga a la secció de visita (`src/components/visita/MapaBotiga.tsx`),
   que es carrega quan s'hi arriba, amb el botó «Com arribar-hi» a Google Maps.
+- **SEO** (22-12-2026): les metadades de cada pàgina les fa `metadades` (`src/lib/seo.ts`: canònica, idiomes amb `x-default`,
+  imatge per compartir) amb el camí de la pàgina. **Mai al layout**: les heretarien totes (una prova ho impedeix). El domini
+  és `https://www.tecnibike.es` (`URL_WEB` el canvia). El sitemap (`src/lib/mapa-web.ts`), `robots.txt` i `llms.txt` surten
+  de la flota de la plataforma. Les dades estructurades (`src/lib/dades-estructurades.ts`) van en un sol `@graph` per
+  pàgina: ni la nota de Google ni cap resposta amb `*`. El text de les fitxes de lloguer va per tipus de bici
+  (`src/content/fitxes-lloguer.ts`), i si la botiga posa una descripció a la plataforma surt a sobre. La bici de cada ruta
+  es tria de la flota de debò (`bicisPerRuta`), no per un id escrit. **L'adreça d'una bici de lloguer surt del nom o del
+  `sku`**: si la botiga els canvia, l'adreça vella pot donar 404 (pendent: redirigir-la per l'id del model).
 - **Dades de mostra:** tot el que és inventat porta `ficticia: true` a les dades i un `*` a la
   pàgina, amb la nota al peu. Abans de publicar, cap d'aquestes dades pot quedar sense confirmar.
 
@@ -250,7 +258,6 @@ Versions que **no** són l'última, i per què:
 - Avís legal, privacitat i galetes ja són pàgines pròpies (`src/content/legal.ts`, `privacitat.ts`): les ha de revisar
   l'assessor de Tecnibike, i a l'avís legal hi falten les dades del Registre Mercantil (la web antiga tampoc les tenia).
   La web només posa la galeta de l'idioma (`NEXT_LOCALE`), i per això no hi ha bàner: si s'hi afegeix analítica, cal.
-  Falta la 404 pròpia.
 - Posar la clau de la botiga a Vercel (la connexió ja és feta i provada contra una API falsa, no
   contra la real) i els avisos per correu i WhatsApp. El mòdul de lloguer per
   unitats, el pagament i la signatura són feina de la plataforma (guia a `docs/`).
