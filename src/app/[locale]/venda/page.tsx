@@ -8,6 +8,7 @@ import { textPreuVenda } from '@/components/venda/preu';
 import { Link } from '@/i18n/navigation';
 import { optimitzable } from '@/lib/imatges';
 import { plataforma } from '@/lib/plataforma';
+import { metadades } from '@/lib/seo';
 import styles from '@/components/venda/Venda.module.css';
 
 // Bicis en venda: els productes de venda de la categoria de bicis del catàleg de la plataforma
@@ -22,8 +23,8 @@ type Params = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'venda' });
-  return { title: `${t('titol')} · Tecnibike`, description: t('intro') };
+  const [t, tv] = await Promise.all([getTranslations({ locale, namespace: 'seo' }), getTranslations({ locale, namespace: 'venda' })]);
+  return metadades({ locale, cami: '/venda', titol: t('vendaTitol'), descripcio: tv('intro') });
 }
 
 export default async function BicisEnVenda({ params }: Params) {

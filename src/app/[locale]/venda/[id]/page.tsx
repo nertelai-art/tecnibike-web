@@ -7,7 +7,10 @@ import { Galeria } from '@/components/venda/Galeria';
 import { textPreuVenda } from '@/components/venda/preu';
 import { Link } from '@/i18n/navigation';
 import { TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
+import { DadesEstructurades } from '@/components/DadesEstructurades';
+import { molles, negoci, producteVenda } from '@/lib/dades-estructurades';
 import { plataforma } from '@/lib/plataforma';
+import { idioma, metadades } from '@/lib/seo';
 import { formatEuros } from '@/lib/preus';
 import styles from '@/components/venda/Venda.module.css';
 
@@ -26,13 +29,21 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { id } = await params;
+  const { locale, id } = await params;
   const bici = await plataforma.biciVenda(id);
   if (!bici) return {};
+  const t = await getTranslations({ locale, namespace: 'seo' });
+  const nom = [bici.marca, bici.nom].filter(Boolean).join(' ');
   return {
-    title: `${[bici.marca, bici.nom].filter(Boolean).join(' ')} · Tecnibike`,
-    ...(bici.descripcio && { description: bici.descripcio }),
-    ...(bici.imatge && { openGraph: { images: [bici.imatge] } }),
+    ...metadades({
+      locale,
+      cami: `/venda/${bici.id}`,
+      titol: t('biciVendaTitol', { nom }),
+      descripcio: bici.descripcio ?? t('biciVendaDescripcio', { nom }),
+      imatge: bici.imatge,
+    }),
+    // Una bici de mostra no ha de sortir als cercadors.
+    ...(bici.ficticia && { robots: { index: false } }),
   };
 }
 
@@ -44,13 +55,20 @@ export default async function FitxaVenda({ params }: Params) {
   setRequestLocale(locale);
   const [bici, ambFormulari] = await Promise.all([plataforma.biciVenda(id), plataforma.contacteVendaEnLinia()]);
   if (!bici) notFound();
-  const t = await getTranslations('venda');
+  const [t, tn] = await Promise.all([getTranslations('venda'), getTranslations('nav')]);
   const nom = [bici.marca, bici.nom].filter(Boolean).join(' ');
   // Totes les fotos de la plataforma (la principal la primera); si no en dona la llista, la principal.
   const fotos = bici.imatges.length ? bici.imatges : bici.imatge ? [bici.imatge] : [];
 
   return (
     <>
+      <DadesEstructurades
+        nodes={[
+          negoci(),
+          producteVenda(bici, idioma(locale)),
+          molles(idioma(locale), [{ nom: tn('inici') }, { nom: t('titol'), cami: '/venda' }, { nom, cami: `/venda/${bici.id}` }]),
+        ]}
+      />
       <main id="contingut" className={styles.pagina}>
         <div className={`contenidor ${styles.fitxa}`}>
           <Link href="/venda" className={styles.tornar}>

@@ -15,3 +15,6 @@ export const WHATSAPP = '34872439996';
 export function enllacWhatsapp(missatge?: string): string {
   return missatge ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(missatge)}` : `https://wa.me/${WHATSAPP}`;
 }
+
+/** La fitxa de la botiga a Google Maps. */
+export const MAPS = 'https://www.google.com/maps/place/Tecnibike/@41.85028,3.10828,17z';

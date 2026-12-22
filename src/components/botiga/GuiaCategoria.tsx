@@ -6,7 +6,9 @@ import { enllacMarca, slugMarca } from '@/content/marques';
 import { Link } from '@/i18n/navigation';
 import { hasLocale } from 'next-intl';
 import { routing } from '@/i18n/routing';
+import { DadesEstructurades } from '@/components/DadesEstructurades';
 import { TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
+import { molles, negoci, preguntes } from '@/lib/dades-estructurades';
 import type { CategoriaEquipament } from '@/lib/plataforma/esquema';
 import styles from './GuiaCategoria.module.css';
 
@@ -120,15 +122,8 @@ export async function GuiaMarques({ categoria }: { categoria: CategoriaEquipamen
 /** Preguntes freqüents, amb les dades estructurades FAQPage. Les fonts de la recerca són al contingut (no es publiquen). */
 export async function GuiaPreguntes({ categoria }: { categoria: CategoriaEquipament }) {
   const { g, l, t } = await guiaDe(categoria);
-  const faq = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: g.preguntes.map((p) => ({
-      '@type': 'Question',
-      name: p.pregunta[l],
-      acceptedAnswer: { '@type': 'Answer', text: p.resposta[l] },
-    })),
-  };
+  const te = await getTranslations('equipament');
+  const tn = await getTranslations('nav');
   return (
     <section className={styles.bloc} aria-labelledby={`guia-${categoria}-preguntes`}>
       <h2 id={`guia-${categoria}-preguntes`} className={styles.titol}>
@@ -142,7 +137,13 @@ export async function GuiaPreguntes({ categoria }: { categoria: CategoriaEquipam
           </details>
         ))}
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+      <DadesEstructurades
+        nodes={[
+          negoci(),
+          molles(l, [{ nom: tn('inici') }, { nom: te(`categories.${categoria}.nom`), cami: `/botiga/${categoria}` }]),
+          preguntes(g.preguntes.map((p) => ({ pregunta: p.pregunta[l], resposta: p.resposta[l] }))),
+        ]}
+      />
     </section>
   );
 }

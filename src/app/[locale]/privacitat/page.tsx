@@ -3,19 +3,17 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { Peu } from '@/components/Seccions';
 import { ACTUALITZADA, SECCIONS_PRIVACITAT } from '@/content/privacitat';
 import { Link } from '@/i18n/navigation';
-import { routing, type Locale } from '@/i18n/routing';
+import { idioma, metadades } from '@/lib/seo';
 import styles from './Privacitat.module.css';
 
 // La política de privacitat pròpia de Tecnibike (25-11-2026). El text és a `src/content/privacitat.ts`.
 
 type Params = { params: Promise<{ locale: string }> };
 
-const idioma = (locale: string): Locale => (routing.locales as readonly string[]).includes(locale) ? (locale as Locale) : routing.defaultLocale;
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'privacitatPagina' });
-  return { title: `${t('titol')} · Tecnibike` };
+  const [t, ts] = await Promise.all([getTranslations({ locale, namespace: 'privacitatPagina' }), getTranslations({ locale, namespace: 'seo' })]);
+  return metadades({ locale, cami: '/privacitat', titol: `${t('titol')} · Tecnibike`, descripcio: ts('legalDescripcio', { titol: t('titol') }) });
 }
 
 export default async function Privacitat({ params }: Params) {

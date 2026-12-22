@@ -571,6 +571,7 @@ export function crearPlataformaRemota({
           talles: model.variants.length ? model.variants : ['—'],
           tarifa,
           model: { valor, ficticia: false },
+          ...(model.description?.trim() && { descripcio: model.description.trim() }),
         }),
       });
     }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "titol": "Tecnibike · Alquiler de bicis y taller en la Costa Brava",
+    "titol": "Alquiler de bicis y taller en la Costa Brava · Tecnibike",
     "descripcio": "Alquila bicis de carretera, gravel, montaña y eléctricas en Sant Antoni de Calonge, o reserva cita en el taller. Cannondale, Scott, Specialized, Pinarello y Colnago."
   },
   "nav": {
@@ -27,7 +27,7 @@
     "marca": "Dato de muestra, pendiente de confirmar"
   },
   "portada": {
-    "situacio": "Sant Antoni de Calonge · Costa Brava",
+    "situacio": "Alquiler de bicis y taller · Sant Antoni de Calonge",
     "titol1": "Alquílala.",
     "titol2": "Repárala.",
     "titol3": "Rueda la Costa Brava.",
@@ -781,5 +781,38 @@
   },
   "galetesPagina": {
     "titol": "Política de cookies"
+  },
+  "seo": {
+    "lloguerTitol": "{nom} en la Costa Brava · {bici}",
+    "lloguerDescripcio": "{nom} ({bici}) en Sant Antoni de Calonge, cerca de Platja d’Aro y Palamós, desde {preu} al día. Tallas {talles}. Reserva en línea.",
+    "vendaTitol": "Bicis en venta en la Costa Brava · Tecnibike",
+    "biciVendaTitol": "{nom} en venta · Tecnibike",
+    "biciVendaDescripcio": "{nom}, en venta en la tienda de Tecnibike de Sant Antoni de Calonge, en la Costa Brava. Ven a probarla o déjanos tu teléfono.",
+    "botigaTitol": "{categoria} en la Costa Brava · Tecnibike",
+    "botigaDescripcio": "{text} {marques}, en la tienda de Sant Antoni de Calonge.",
+    "botiga": {
+      "cascs": "Cascos de bici",
+      "ulleres": "Gafas de ciclismo",
+      "roba": "Ropa de ciclismo",
+      "sabates": "Zapatillas de ciclismo",
+      "nutricio": "Nutrición deportiva",
+      "accessoris": "Accesorios de bici"
+    },
+    "marcaTitol": "{marca} en la Costa Brava · Tecnibike",
+    "marcaDescripcio": "{lema}. {marca} en Tecnibike, tienda y taller de bicis en Sant Antoni de Calonge, en la Costa Brava.",
+    "legalDescripcio": "{titol} de la web de Tecnibike Costa Brava, tienda, taller y alquiler de bicis en Sant Antoni de Calonge."
+  },
+  "sobreLloguer": {
+    "titol": "{nom} en la Costa Brava",
+    "ruta": "Ruta que le va bien, con salida desde la tienda:",
+    "preus": "Precio por día",
+    "nota": "Tallas: {talles}. Recogida y devolución en la tienda de Sant Antoni de Calonge."
+  },
+  "noTrobada": {
+    "titol": "Esta página no está.",
+    "text": "Puede que haya cambiado de dirección. Desde aquí puedes volver al camino.",
+    "inici": "Volver al inicio",
+    "lloguer": "Alquila una bici",
+    "venda": "Bicis en venta"
   }
 }

@@ -7,7 +7,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { GeoJSONSource, Map as MapaLibre } from 'maplibre-gl';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BOTIGA, rutes, type IdRuta } from '@/content/rutes';
+import { BOTIGA, rutes, type BiciRuta, type IdRuta } from '@/content/rutes';
 import { Link } from '@/i18n/navigation';
 import { camiPerfil } from '@/lib/perfil';
 import { useNearViewport, useReducedMotion } from '@/lib/scroll-scene';
@@ -38,7 +38,7 @@ function geojson(activa: IdRuta) {
   };
 }
 
-export function MapaRutes() {
+export function MapaRutes({ bicis }: { bicis: Record<IdRuta, BiciRuta | null> }) {
   const t = useTranslations('rutes');
   const locale = useLocale();
   const contenidor = useRef<HTMLDivElement>(null);
@@ -175,7 +175,7 @@ export function MapaRutes() {
             <div>
               <dt>{t('bici')}</dt>
               <dd>
-                <Link href={`/lloguer/${ruta.bici}`}>{t(`bicis.${ruta.id}`)}</Link>
+                {bicis[ruta.id] ? <Link href={`/lloguer/${bicis[ruta.id]!.id}`}>{bicis[ruta.id]!.nom}</Link> : t(`bicis.${ruta.id}`)}
               </dd>
             </div>
           </dl>
