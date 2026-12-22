@@ -31,3 +31,8 @@ export function camiPerfil(punts: readonly Punt[], amplada: number, alcada: numb
   const linia = coord.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
   return { linia, area: `${linia} L${amplada} ${alcada} L0 ${alcada} Z`, min, max, metres: total };
 }
+
+/** Metres en quilòmetres, amb un decimal com a molt («34,5»). */
+export function formatKm(metres: number, locale: string): string {
+  return (metres / 1000).toLocaleString(locale, { maximumFractionDigits: 1 });
+}

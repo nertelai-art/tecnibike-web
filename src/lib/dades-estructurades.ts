@@ -1,4 +1,5 @@
-import type { BiciLloguer, BiciVenda } from '@/lib/plataforma/esquema';
+import type { PuntDePas } from '@/content/rutes';
+import type { BiciLloguer, BiciVenda, ServeiTaller } from '@/lib/plataforma/esquema';
 import type { Locale } from '@/i18n/routing';
 import { CORREU, INSTAGRAM, MAPS, TELEFON } from './contacte';
 import { preuMinimPerDia } from './preus';
@@ -85,6 +86,67 @@ export function producteLloguer(bici: BiciLloguer, locale: Locale, nom: string, 
       businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
       priceSpecification: { '@type': 'UnitPriceSpecification', price: preu, priceCurrency: 'EUR', unitCode: 'DAY' },
       seller: { '@id': ID_NEGOCI },
+    },
+  };
+}
+
+/** La flota de lloguer com a llista: cada bici, amb l'adreça de la seva fitxa (on hi ha el preu). */
+export function llistaLloguer(flota: readonly Pick<BiciLloguer, 'id' | 'nom'>[], locale: Locale, nom: string): Node {
+  return {
+    '@type': 'ItemList',
+    name: nom,
+    numberOfItems: flota.length,
+    itemListElement: flota.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.nom, url: adreca(locale, `/lloguer/${b.id}`) })),
+  };
+}
+
+/**
+ * El taller i el que s'hi fa. El preu d'un servei només hi va si és de la botiga: ni els de mostra ni els que
+ * són a consultar.
+ */
+export function serveiTaller(locale: Locale, nom: string, descripcio: string, serveis: readonly { nom: string; servei: ServeiTaller | undefined }[]): Node {
+  const url = adreca(locale, '/taller');
+  return {
+    '@type': 'Service',
+    '@id': `${url}#taller`,
+    name: nom,
+    description: descripcio,
+    url,
+    provider: { '@id': ID_NEGOCI },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: nom,
+      itemListElement: serveis.map(({ nom: n, servei }) => {
+        const preu = servei && !servei.ficticia && servei.preuBase !== 'consultar' ? servei.preu : null;
+        return {
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: n },
+          ...(preu !== null &&
+            (servei!.preuBase === 'desDe'
+              ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: euros(preu), priceCurrency: 'EUR' } }
+              : { price: euros(preu), priceCurrency: 'EUR' })),
+        };
+      }),
+    },
+  };
+}
+
+/** Una ruta en bici: el recorregut, punt per punt. La bici que hi recomanem, sense confirmar, no hi va. */
+export function rutaBici(locale: Locale, id: string, nom: string, descripcio: string, punts: readonly PuntDePas[]): Node {
+  const url = adreca(locale, `/rutes/${id}`);
+  return {
+    '@type': 'TouristTrip',
+    '@id': `${url}#ruta`,
+    name: nom,
+    description: descripcio,
+    url,
+    itinerary: {
+      '@type': 'ItemList',
+      itemListElement: punts.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'Place', name: p.nom, geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon, elevation: p.alt } },
+      })),
     },
   };
 }

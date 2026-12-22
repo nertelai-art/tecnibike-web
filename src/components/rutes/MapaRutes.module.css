@@ -72,7 +72,9 @@
   background: var(--escenari-2);
 }
 
-.lienzo {
+/* Amb dues classes: MapLibre posa `position: relative` al mateix element, i qui mana no pot dependre de quin
+   dels dos fulls d'estil es carrega abans (el mapa quedava amb alçada zero). */
+.mapa .lienzo {
   position: absolute;
   inset: 0;
 }
