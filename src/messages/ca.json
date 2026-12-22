@@ -138,7 +138,7 @@
       "cafe": "Coffee zone mentre esperes"
     },
     "electrica": "També diagnosi d'e-bikes",
-    "serveisPreus": "Serveis i preus del taller"
+    "totsServeis": "Tots els serveis del taller"
   },
   "rutes": {
     "intro": "Tres rutes reals per les Gavarres i la costa, amb el traçat, la distància i el desnivell de debò. Si vols, te les ensenya un dels nostres guies.",
@@ -373,7 +373,7 @@
     "rutes": "Rutes per la zona",
     "marques": "Marques",
     "taller": "Taller",
-    "serveis": "Serveis i preus",
+    "serveis": "Serveis del taller",
     "cita": "Demana cita",
     "botiga": "Botiga",
     "visita": "Visita'ns",

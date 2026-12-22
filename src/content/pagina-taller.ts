@@ -6,7 +6,8 @@ import type { Peca } from '@/lib/plataforma/esquema';
 // començar, l'avís per WhatsApp i els terminis) porta `*`, i així no arriba a les dades estructurades.
 
 type Pas = { titol: string; text: string };
-type Pregunta = { pregunta: string; resposta: string };
+/** `sensePreus`: la resposta mentre la botiga no tingui cap preu del taller a la plataforma. */
+type Pregunta = { pregunta: string; resposta: string; sensePreus?: string };
 
 export type TextosTaller = {
   metaTitol: string;
@@ -28,7 +29,7 @@ export type TextosTaller = {
 export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
   ca: {
     metaTitol: 'Taller de bicicletes a Sant Antoni de Calonge · Tecnibike',
-    metaDescripcio: 'Reparació i posada a punt de bicis de carretera, muntanya, gravel i elèctriques, a prop de Palamós i Platja d’Aro. Serveis, preus i cita en línia.',
+    metaDescripcio: 'Reparació i posada a punt de bicis de carretera, muntanya, gravel i elèctriques, a prop de Palamós i Platja d’Aro. Mira els serveis i demana cita en línia.',
     titol: 'Taller de bicicletes a Sant Antoni de Calonge',
     intro: 'Més de 15 anys reparant bicis de carretera, de muntanya i elèctriques, a 2 km de Palamós i a uns 5,5 de Platja d’Aro. Tria què li passa a la teva i demana hora.',
     serveis: 'Serveis del taller',
@@ -62,7 +63,7 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
     preguntes: [
       { pregunta: 'Com demano cita al taller?', resposta: 'En línia, amb el botó «Demana cita» d’aquesta pàgina: tries la bici, el servei i l’hora. També pots trucar al 972 66 29 51.' },
       { pregunta: 'Repareu bicicletes elèctriques?', resposta: 'Sí. Fem el manteniment de rodes, frens, transmissió i direcció de les e-bikes. Si l’avaria és del motor o de la bateria, truca’ns abans amb la marca i el codi d’error.' },
-      { pregunta: 'Quant costa reparar una bici?', resposta: 'Depèn del que calgui canviar. A la llista de serveis d’aquesta pàgina hi ha els preus que la botiga té publicats; la resta es diu en veure la bici.' },
+      { pregunta: 'Quant costa reparar una bici?', resposta: 'Depèn del que calgui canviar. A la llista de serveis d’aquesta pàgina hi ha els preus que la botiga té publicats; la resta es diu en veure la bici.', sensePreus: 'Depèn del que calgui canviar. Truca’ns al 972 66 29 51 o porta-la, i t’ho direm en veure la bici.' },
       { pregunta: 'Quant de temps us la quedeu?', resposta: 'Et diem el termini quan la portes, segons la feina i les peces, i t’avisem per WhatsApp quan està llesta*.' },
       { pregunta: 'On és el taller i quin horari té?', resposta: 'A la botiga, al carrer de l’Empordà, 29, de Sant Antoni de Calonge, entre Palamós i Platja d’Aro. Obrim de dilluns a dissabte, de 9 a 13 h i de 16 a 20 h.' },
     ],
@@ -70,7 +71,7 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
   },
   es: {
     metaTitol: 'Taller de bicicletas en Sant Antoni de Calonge · Tecnibike',
-    metaDescripcio: 'Reparación y puesta a punto de bicis de carretera, montaña, gravel y eléctricas, cerca de Palamós y Platja d’Aro. Servicios, precios y cita en línea.',
+    metaDescripcio: 'Reparación y puesta a punto de bicis de carretera, montaña, gravel y eléctricas, cerca de Palamós y Platja d’Aro. Mira los servicios y pide cita en línea.',
     titol: 'Taller de bicicletas en Sant Antoni de Calonge',
     intro: 'Más de 15 años reparando bicis de carretera, de montaña y eléctricas, a 2 km de Palamós y a unos 5,5 de Platja d’Aro. Elige qué le pasa a la tuya y pide hora.',
     serveis: 'Servicios del taller',
@@ -104,7 +105,7 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
     preguntes: [
       { pregunta: '¿Cómo pido cita en el taller?', resposta: 'En línea, con el botón «Pide cita» de esta página: eliges la bici, el servicio y la hora. También puedes llamar al 972 66 29 51.' },
       { pregunta: '¿Reparáis bicicletas eléctricas?', resposta: 'Sí. Hacemos el mantenimiento de ruedas, frenos, transmisión y dirección de las e-bikes. Si la avería es del motor o de la batería, llámanos antes con la marca y el código de error.' },
-      { pregunta: '¿Cuánto cuesta reparar una bici?', resposta: 'Depende de lo que haya que cambiar. En la lista de servicios de esta página están los precios que la tienda tiene publicados; el resto se dice al ver la bici.' },
+      { pregunta: '¿Cuánto cuesta reparar una bici?', resposta: 'Depende de lo que haya que cambiar. En la lista de servicios de esta página están los precios que la tienda tiene publicados; el resto se dice al ver la bici.', sensePreus: 'Depende de lo que haya que cambiar. Llámanos al 972 66 29 51 o tráela, y te lo diremos al ver la bici.' },
       { pregunta: '¿Cuánto tiempo os la quedáis?', resposta: 'Te decimos el plazo cuando la traes, según el trabajo y las piezas, y te avisamos por WhatsApp cuando está lista*.' },
       { pregunta: '¿Dónde está el taller y qué horario tiene?', resposta: 'En la tienda, en el carrer de l’Empordà, 29, de Sant Antoni de Calonge, entre Palamós y Platja d’Aro. Abrimos de lunes a sábado, de 9 a 13 h y de 16 a 20 h.' },
     ],
@@ -112,7 +113,7 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
   },
   en: {
     metaTitol: 'Bike repair shop in Sant Antoni de Calonge · Tecnibike',
-    metaDescripcio: 'Repairs and servicing for road, mountain, gravel and electric bikes, close to Palamós and Platja d’Aro. See services and prices, and book online.',
+    metaDescripcio: 'Repairs and servicing for road, mountain, gravel and electric bikes, close to Palamós and Platja d’Aro. See the services and book online.',
     titol: 'Bike workshop in Sant Antoni de Calonge',
     intro: 'Over 15 years repairing road, mountain and electric bikes, 2 km from Palamós and about 5.5 km from Platja d’Aro. Tell us what is wrong with yours and book a slot.',
     serveis: 'Workshop services',
@@ -146,7 +147,7 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
     preguntes: [
       { pregunta: 'How do I book the workshop?', resposta: 'Online, with the “Book a slot” button on this page: choose the bike, the service and the time. You can also call +34 972 66 29 51.' },
       { pregunta: 'Do you repair electric bikes?', resposta: 'Yes. We service e-bike wheels, brakes, drivetrain and headset. If the fault is in the motor or the battery, call first with the brand and the error code.' },
-      { pregunta: 'How much does a bike repair cost?', resposta: 'It depends on what needs replacing. The list of services on this page has the prices the shop has published; for anything else, we tell you once we have seen the bike.' },
+      { pregunta: 'How much does a bike repair cost?', resposta: 'It depends on what needs replacing. The list of services on this page has the prices the shop has published; for anything else, we tell you once we have seen the bike.', sensePreus: 'It depends on what needs replacing. Call +34 972 66 29 51 or bring it in, and we will tell you once we have seen the bike.' },
       { pregunta: 'How long do you keep the bike?', resposta: 'We give you a time when you bring it in, depending on the work and the parts, and message you on WhatsApp when it is ready*.' },
       { pregunta: 'Where is the workshop and when is it open?', resposta: 'At the shop, Carrer de l’Empordà 29, Sant Antoni de Calonge, between Palamós and Platja d’Aro. Open Monday to Saturday, 9:00–13:00 and 16:00–20:00.' },
     ],
@@ -154,7 +155,7 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
   },
   fr: {
     metaTitol: 'Atelier vélo à Sant Antoni de Calonge · Tecnibike',
-    metaDescripcio: 'Réparation et entretien de vélos de route, VTT, gravel et électriques, près de Palamós et Platja d’Aro. Services, tarifs et rendez-vous en ligne.',
+    metaDescripcio: 'Réparation et entretien de vélos de route, VTT, gravel et électriques, près de Palamós et Platja d’Aro. Voyez les services et prenez rendez-vous en ligne.',
     titol: 'Atelier vélo à Sant Antoni de Calonge',
     intro: 'Plus de 15 ans à réparer des vélos de route, des VTT et des vélos électriques, à 2 km de Palamós et à environ 5,5 km de Platja d’Aro. Dites-nous ce qu’a le vôtre et prenez rendez-vous.',
     serveis: 'Les services de l’atelier',
@@ -188,10 +189,15 @@ export const PAGINA_TALLER: Record<Locale, TextosTaller> = {
     preguntes: [
       { pregunta: 'Comment prendre rendez-vous à l’atelier ?', resposta: 'En ligne, avec le bouton « Prendre rendez-vous » de cette page : vous choisissez le vélo, le service et l’heure. Vous pouvez aussi appeler le +34 972 66 29 51.' },
       { pregunta: 'Réparez-vous les vélos électriques ?', resposta: 'Oui. Nous entretenons les roues, les freins, la transmission et la direction des vélos électriques. Si la panne vient du moteur ou de la batterie, appelez d’abord avec la marque et le code d’erreur.' },
-      { pregunta: 'Combien coûte une réparation ?', resposta: 'Cela dépend de ce qu’il faut changer. La liste des services de cette page donne les prix publiés par le magasin ; pour le reste, nous vous le disons en voyant le vélo.' },
+      { pregunta: 'Combien coûte une réparation ?', resposta: 'Cela dépend de ce qu’il faut changer. La liste des services de cette page donne les prix publiés par le magasin ; pour le reste, nous vous le disons en voyant le vélo.', sensePreus: 'Cela dépend de ce qu’il faut changer. Appelez le +34 972 66 29 51 ou apportez-le : nous vous le dirons en voyant le vélo.' },
       { pregunta: 'Combien de temps gardez-vous le vélo ?', resposta: 'Nous vous donnons le délai au dépôt, selon le travail et les pièces, et vous prévenons sur WhatsApp quand il est prêt*.' },
       { pregunta: 'Où est l’atelier et quels sont les horaires ?', resposta: 'Au magasin, Carrer de l’Empordà 29, Sant Antoni de Calonge, entre Palamós et Platja d’Aro. Ouvert du lundi au samedi, de 9 h à 13 h et de 16 h à 20 h.' },
     ],
     nota: '* À confirmer par le magasin.',
   },
 };
+
+/** Les preguntes de la pàgina: si no hi ha cap preu a la vista, cap resposta no en promet. */
+export function preguntesTaller(locale: Locale, ambPreus: boolean): { pregunta: string; resposta: string }[] {
+  return PAGINA_TALLER[locale].preguntes.map(({ pregunta, resposta, sensePreus }) => ({ pregunta, resposta: ambPreus ? resposta : (sensePreus ?? resposta) }));
+}

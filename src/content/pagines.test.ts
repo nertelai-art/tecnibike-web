@@ -2,7 +2,7 @@ import { routing } from '@/i18n/routing';
 import { ORDRE_PECES } from '@/components/anatomia/anatomia-fases';
 import { textPreuServei } from '@/components/cita/preu-servei';
 import { PAGINA_LLOGUER } from './pagina-lloguer';
-import { PAGINA_TALLER } from './pagina-taller';
+import { PAGINA_TALLER, preguntesTaller } from './pagina-taller';
 import { ETIQUETES_RUTA, PAGINES_RUTES } from './pagines-rutes';
 import { puntsDePas, rutes, surtDeLaBotiga } from './rutes';
 
@@ -36,6 +36,14 @@ describe.each(routing.locales)('textos de les pàgines noves (%s)', (l) => {
     for (const text of textos(PAGINA_TALLER[l])) if (/whatsapp|pressupost|presupuesto|\bquote\b|devis/i.test(text)) expect(text).toContain('*');
     expect(ETIQUETES_RUTA[l].bici).toContain('*');
     for (const nota of [PAGINA_TALLER[l].nota, PAGINA_LLOGUER[l].nota, ETIQUETES_RUTA[l].nota]) expect(nota).toMatch(/^\* /);
+  });
+
+  // A 22-12-2026 la botiga no tenia cap preu del taller a la plataforma, i la pàgina deia que hi eren.
+  it('sense preus del taller, cap resposta diu que n’hi ha', () => {
+    const promet = /preus que|precios que|prices the|prix publiés/;
+    expect(textos(preguntesTaller(l, true)).join(' ')).toMatch(promet);
+    expect(textos(preguntesTaller(l, false)).join(' ')).not.toMatch(promet);
+    expect(PAGINA_TALLER[l].metaDescripcio).not.toMatch(/preus|precios|price|tarif/i);
   });
 
   it('cada peça del taller té text', () => {

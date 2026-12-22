@@ -138,7 +138,7 @@
       "cafe": "Coffee zone pendant l'attente"
     },
     "electrica": "Diagnostic de VAE aussi",
-    "serveisPreus": "Services et tarifs de l’atelier"
+    "totsServeis": "Tous les services de l’atelier"
   },
   "rutes": {
     "intro": "Trois vrais parcours dans les Gavarres et sur la côte, avec leur tracé, leur distance et leur dénivelé réels. Si vous le souhaitez, un de nos guides vous les fait découvrir.",
@@ -373,7 +373,7 @@
     "rutes": "Itinéraires du coin",
     "marques": "Marques",
     "taller": "Atelier",
-    "serveis": "Services et tarifs",
+    "serveis": "Services de l’atelier",
     "cita": "Prendre rendez-vous",
     "botiga": "Boutique",
     "visita": "Venez nous voir",

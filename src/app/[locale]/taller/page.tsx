@@ -10,7 +10,7 @@ import { DadesEstructurades } from '@/components/DadesEstructurades';
 import styles from '@/components/pagines/Pagina.module.css';
 import { PreguntesPagina } from '@/components/pagines/Preguntes';
 import { Peu } from '@/components/Seccions';
-import { PAGINA_TALLER } from '@/content/pagina-taller';
+import { PAGINA_TALLER, preguntesTaller } from '@/content/pagina-taller';
 import { TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
 import { molles, negoci, preguntes, serveiTaller } from '@/lib/dades-estructurades';
 import { plataforma } from '@/lib/plataforma';
@@ -46,6 +46,9 @@ export default async function PaginaTaller({ params }: Params) {
   ]);
   const peces = ORDRE_PECES.map((peca) => ({ peca, nom: ta(`peces.${peca}.servei`), servei: serveis.find((s) => s.peca === peca) }));
 
+  const ambPreus = serveis.some((s) => s.preu !== null);
+  const faq = preguntesTaller(l, ambPreus);
+
   return (
     <>
       <main id="contingut" className={styles.pagina}>
@@ -69,7 +72,7 @@ export default async function PaginaTaller({ params }: Params) {
         <div className="contenidor">
           <section className={styles.bloc} aria-labelledby="serveis-titol">
             <h2 id="serveis-titol">{p.serveis}</h2>
-            {serveis.length > 0 && <p className={styles.blocIntro}>{p.serveisIntro}</p>}
+            {ambPreus && <p className={styles.blocIntro}>{p.serveisIntro}</p>}
             <ul className={styles.serveis}>
               {peces.map(({ peca, nom, servei }) => (
                 <li key={peca} className={styles.servei}>
@@ -117,7 +120,7 @@ export default async function PaginaTaller({ params }: Params) {
             </ol>
           </section>
 
-          <PreguntesPagina id="preguntes-taller" titol={p.preguntesTitol} items={p.preguntes} />
+          <PreguntesPagina id="preguntes-taller" titol={p.preguntesTitol} items={faq} />
           <p className={styles.nota}>{p.nota}</p>
         </div>
         <DadesEstructurades
@@ -125,7 +128,7 @@ export default async function PaginaTaller({ params }: Params) {
             negoci(),
             molles(l, [{ nom: tn('inici') }, { nom: tn('taller'), cami: '/taller' }]),
             serveiTaller(l, p.titol, p.metaDescripcio, peces),
-            preguntes(p.preguntes),
+            preguntes(faq),
           ]}
         />
       </main>

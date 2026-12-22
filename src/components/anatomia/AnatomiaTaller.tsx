@@ -76,7 +76,7 @@ export function AnatomiaTaller() {
         {t('ctaCita')}
       </BotoCita>
       <Link href="/taller" className={styles.enllacServeis}>
-        {tt('serveisPreus')}
+        {tt('totsServeis')}
       </Link>
     </div>
   );

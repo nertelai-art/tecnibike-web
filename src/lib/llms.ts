@@ -34,7 +34,7 @@ ${lloguer.join('\n')}
 
 ## Workshop
 
-- [Workshop](${adreca('en', '/taller')}): services by component and prices, for road, mountain, gravel and electric bikes, by appointment online or by phone.
+- [Workshop](${adreca('en', '/taller')}): services by component, for road, mountain, gravel and electric bikes, by appointment online or by phone.
 
 ## Shop
 

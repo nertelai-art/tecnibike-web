@@ -138,7 +138,7 @@
       "cafe": "Coffee zone while you wait"
     },
     "electrica": "E-bike diagnostics too",
-    "serveisPreus": "Workshop services and prices"
+    "totsServeis": "All workshop services"
   },
   "rutes": {
     "intro": "Three real routes through the Gavarres and along the coast, with their true track, distance and climbing. If you like, one of our guides will show you the way.",
@@ -373,7 +373,7 @@
     "rutes": "Local routes",
     "marques": "Brands",
     "taller": "Workshop",
-    "serveis": "Services and prices",
+    "serveis": "Workshop services",
     "cita": "Book a service",
     "botiga": "Shop",
     "visita": "Visit us",
