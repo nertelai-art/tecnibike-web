@@ -87,11 +87,11 @@ export function SelectorIdioma({ onTria }: { onTria?: () => void }) {
         className={styles.idiomaBoto}
         aria-expanded={obert}
         aria-controls={id}
-        aria-label={t('idiomaActual', { idioma: NOMS[locale] })}
         onClick={() => setObert((x) => !x)}
       >
         <Bandera idioma={locale} />
         <span>{locale.toUpperCase()}</span>
+        <span className="sr-only">{t('idiomaActual', { idioma: NOMS[locale] })}</span>
         <span className={styles.idiomaFletxa} aria-hidden="true" />
       </button>
       <ul id={id} className={styles.idiomaLlista} aria-label={t('idioma')} hidden={!obert}>

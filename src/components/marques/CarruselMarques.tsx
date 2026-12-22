@@ -191,11 +191,10 @@ export function CarruselMarques() {
             <Link
               className={styles.targeta}
               href={enllacMarca(m)}
-              aria-label={t('veure', { marca: m.nom })}
               tabIndex={copia > 0 ? -1 : undefined}
               draggable={false}
             >
-              <span className={styles.logo}>
+              <span className={styles.logo} aria-hidden="true">
                 {m.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element -- logos petits (SVG i WebP ja retallats)
                   <img src={`/img/marques/${m.logo}`} alt="" loading="lazy" draggable={false} data-vector={m.logo.endsWith('.svg') || undefined} />

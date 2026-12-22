@@ -48,7 +48,8 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color);
+  /* El color de la ruta, més fosc: el taronja pur, en lletra petita, no es llegeix prou bé. */
+  color: color-mix(in srgb, var(--color) 72%, black);
 }
 
 .xifres {

@@ -21,7 +21,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }],
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    // Els vídeos i les imatges de public/ no porten empremta al nom: un dia de memòria al navegador, i un mes
+    // més servint la vella mentre es demana la nova. Abans es tornaven a comprovar a cada visita.
+    const estatics = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/video/:path*', headers: estatics },
+      { source: '/img/:path*', headers: estatics },
+    ];
   },
   // Les pàgines de la web antiga de tecnibike.es, cap a les noves (vegeu src/lib/adreces-antigues.ts).
   async redirects() {

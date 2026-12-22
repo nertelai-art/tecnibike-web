@@ -16,7 +16,8 @@
     "menu": "Menu",
     "tancar": "Close menu",
     "inici": "Tecnibike, home",
-    "idiomaActual": "Language: {idioma}. Change language"
+    "idiomaActual": "Language: {idioma}. Change language",
+    "truca": "Call the shop: {telefon}"
   },
   "selector": {
     "etiqueta": "Rent or buy",
@@ -290,7 +291,6 @@
     "carrusel": "{n} brands in the shop",
     "pregunta": "Ask about {marca} on WhatsApp",
     "missatge": "Hi! Do you have any {marca} gear?",
-    "veure": "See the {marca} brand",
     "mira": "See more"
   },
   "botiga": {
@@ -690,7 +690,6 @@
     "veureMes": "See more ({n})",
     "veureMenys": "See less",
     "triaMarca": "Pick a brand",
-    "veureMarca": "{marca}: see its {n} products",
     "productesN": "{n, plural, one {# product} other {# products}}",
     "triada": "Selected",
     "mira": "See it",

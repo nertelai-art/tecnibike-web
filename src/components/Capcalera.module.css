@@ -173,6 +173,26 @@
   margin-left: auto;
 }
 
+.telefon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: var(--blau-fosc);
+  transition: background-color 0.2s var(--ease);
+}
+.telefon:hover {
+  background: var(--escenari);
+}
+/* A les pantalles més estretes no hi cap: el telèfon és a «On som». */
+@media (max-width: 350px) {
+  .telefon {
+    display: none;
+  }
+}
+
 .hamburguesa {
   display: none;
   width: 44px;
