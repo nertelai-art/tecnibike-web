@@ -101,7 +101,7 @@ export default async function FitxaLloguer({ params }: Params) {
           nodes={[
             negoci(),
             producteLloguer(bici, l, bici.nom, bici.descripcio ?? fitxa.text[l]),
-            molles(l, [{ nom: tn('inici') }, { nom: bici.nom, cami: `/lloguer/${bici.id}` }]),
+            molles(l, [{ nom: tn('inici') }, { nom: tn('lloguer'), cami: '/lloguer' }, { nom: bici.nom, cami: `/lloguer/${bici.id}` }]),
           ]}
         />
       </main>

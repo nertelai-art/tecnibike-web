@@ -34,7 +34,7 @@ export async function SobreLloguer({ bici }: { bici: BiciLloguer }) {
           <p className={styles.text}>
             {t('ruta')}{' '}
             {rutes.map((r) => (
-              <Link key={r} href="/#rutes">
+              <Link key={r} href={`/rutes/${r}`}>
                 {tr(`llista.${r}.nom`)}
               </Link>
             ))}
