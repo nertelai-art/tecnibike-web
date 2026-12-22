@@ -1,6 +1,6 @@
 {
   "meta": {
-    "titol": "Tecnibike · Bike rental and workshop on the Costa Brava",
+    "titol": "Bike rental and workshop on the Costa Brava · Tecnibike",
     "descripcio": "Rent road, gravel, mountain and electric bikes in Sant Antoni de Calonge, or book a workshop appointment. Cannondale, Scott, Specialized, Pinarello and Colnago."
   },
   "nav": {
@@ -27,7 +27,7 @@
     "marca": "Sample data, to be confirmed"
   },
   "portada": {
-    "situacio": "Sant Antoni de Calonge · Costa Brava",
+    "situacio": "Bike rental and workshop · Sant Antoni de Calonge",
     "titol1": "Rent it.",
     "titol2": "Fix it.",
     "titol3": "Ride the Costa Brava.",
@@ -781,5 +781,38 @@
   },
   "galetesPagina": {
     "titol": "Cookie policy"
+  },
+  "seo": {
+    "lloguerTitol": "{nom} on the Costa Brava · {bici}",
+    "lloguerDescripcio": "{nom} ({bici}) in Sant Antoni de Calonge, near Platja d’Aro and Palamós, from {preu} a day. Sizes {talles}. Book online.",
+    "vendaTitol": "Bikes for sale on the Costa Brava · Tecnibike",
+    "biciVendaTitol": "{nom} for sale · Tecnibike",
+    "biciVendaDescripcio": "{nom}, for sale at the Tecnibike shop in Sant Antoni de Calonge, on the Costa Brava. Come and try it or leave us your phone number.",
+    "botigaTitol": "{categoria} on the Costa Brava · Tecnibike",
+    "botigaDescripcio": "{text} {marques}, at our shop in Sant Antoni de Calonge.",
+    "botiga": {
+      "cascs": "Bike helmets",
+      "ulleres": "Cycling glasses",
+      "roba": "Cycling clothing",
+      "sabates": "Cycling shoes",
+      "nutricio": "Sports nutrition",
+      "accessoris": "Bike accessories"
+    },
+    "marcaTitol": "{marca} on the Costa Brava · Tecnibike",
+    "marcaDescripcio": "{lema}. {marca} at Tecnibike, bike shop and workshop in Sant Antoni de Calonge, on the Costa Brava.",
+    "legalDescripcio": "{titol} of the Tecnibike Costa Brava website: bike shop, workshop and rental in Sant Antoni de Calonge."
+  },
+  "sobreLloguer": {
+    "titol": "{nom} on the Costa Brava",
+    "ruta": "A good route for it, starting at the shop:",
+    "preus": "Price per day",
+    "nota": "Sizes: {talles}. Pick-up and return at the shop in Sant Antoni de Calonge."
+  },
+  "noTrobada": {
+    "titol": "This page isn’t here.",
+    "text": "It may have moved. You can get back on track from here.",
+    "inici": "Back to home",
+    "lloguer": "Rent a bike",
+    "venda": "Bikes for sale"
   }
 }

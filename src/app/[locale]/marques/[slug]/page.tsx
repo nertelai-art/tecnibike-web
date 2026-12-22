@@ -8,7 +8,9 @@ import { CATEGORIES_EQUIPAMENT } from '@/content/equipament';
 import { fitxaMarca, FITXES_MARQUES } from '@/content/fitxes-marques';
 import { enllacMarca, MARQUES, slugMarca, type Marca } from '@/content/marques';
 import { Link } from '@/i18n/navigation';
-import { routing, type Locale } from '@/i18n/routing';
+import { DadesEstructurades } from '@/components/DadesEstructurades';
+import { molles, negoci } from '@/lib/dades-estructurades';
+import { idioma, metadades } from '@/lib/seo';
 import styles from '@/components/marques/Fitxa.module.css';
 
 // Fitxa d'una marca de bicis, components o equipament: d'on és, què fa, què en destaquem i què pots
@@ -25,21 +27,19 @@ function marcaDe(slug: string): Marca | undefined {
   return MARQUES.find((m) => m.categoria !== 'nutricio' && slugMarca(m) === slug);
 }
 
-function idioma(locale: string): Locale {
-  return (routing.locales as readonly string[]).includes(locale) ? (locale as Locale) : routing.defaultLocale;
-}
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const marca = marcaDe(slug);
   const fitxa = fitxaMarca(slug);
   if (!marca || !fitxa) return {};
-  const l = idioma(locale);
-  return {
-    title: `${marca.nom} · Tecnibike`,
-    description: fitxa.lema[l],
-    ...(fitxa.imatges[0] && { openGraph: { images: [fitxa.imatges[0].src] } }),
-  };
+  const t = await getTranslations({ locale, namespace: 'seo' });
+  return metadades({
+    locale,
+    cami: `/marques/${slug}`,
+    titol: t('marcaTitol', { marca: marca.nom }),
+    descripcio: t('marcaDescripcio', { marca: marca.nom, lema: fitxa.lema[idioma(locale)] }),
+    imatge: fitxa.imatges[0]?.src,
+  });
 }
 
 export default async function FitxaDeMarca({ params }: Params) {
@@ -52,6 +52,7 @@ export default async function FitxaDeMarca({ params }: Params) {
   const t = await getTranslations('fitxaMarca');
   const tm = await getTranslations('marques');
   const te = await getTranslations('equipament');
+  const tn = await getTranslations('nav');
 
   const [portada, producte] = fitxa.imatges;
   const pais = new Intl.DisplayNames([locale], { type: 'region' }).of(fitxa.pais);
@@ -62,6 +63,7 @@ export default async function FitxaDeMarca({ params }: Params) {
 
   return (
     <>
+      <DadesEstructurades nodes={[negoci(), molles(l, [{ nom: tn('inici') }, { nom: marca.nom, cami: `/marques/${slug}` }])]} />
       <main id="contingut" className={styles.pagina}>
         <header className={styles.cap} data-sense-foto={!portada || undefined}>
           {portada && <Image src={portada.src} alt="" fill priority sizes="100vw" className={styles.fons} />}

@@ -26,6 +26,8 @@ export const biciLloguer = z.object({
   tarifa,
   /** Model concret de la flota. Mentre el client no ens el doni, és inventat. */
   model: z.object({ valor: z.string(), ficticia: z.boolean() }),
+  /** El text de la botiga, si n'hi ha posat (un de sol, en l'idioma en què l'hagi escrit). */
+  descripcio: z.string().optional(),
 });
 
 /** Peça de la bici de l'escena d'anatomia a la qual pertany un servei. */

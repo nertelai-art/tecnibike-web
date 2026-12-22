@@ -5,9 +5,10 @@ import { Suspense } from 'react';
 import { NutricioContingut, NutricioPortada } from '@/components/nutricio/NutricioPortada';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Peu } from '@/components/Seccions';
-import { CATEGORIES_EQUIPAMENT, FOTOS_EQUIPAMENT } from '@/content/equipament';
+import { CATEGORIES_EQUIPAMENT, FOTOS_EQUIPAMENT, marquesDeCategoria } from '@/content/equipament';
 import { Link } from '@/i18n/navigation';
 import { plataforma } from '@/lib/plataforma';
+import { metadades } from '@/lib/seo';
 import { categoriaEquipament } from '@/lib/plataforma/esquema';
 import { GuiaIntro, GuiaMarques, GuiaPreguntes, GuiaTriar } from '@/components/botiga/GuiaCategoria';
 import styles from '@/components/botiga/Categoria.module.css';
@@ -35,8 +36,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, categoria } = await params;
   const valida = categoriaEquipament.safeParse(categoria);
   if (!valida.success) return {};
-  const t = await getTranslations({ locale, namespace: 'equipament' });
-  return { title: `${t(`categories.${valida.data}.nom`)} · Tecnibike`, description: t(`categories.${valida.data}.text`) };
+  const [t, te] = await Promise.all([getTranslations({ locale, namespace: 'seo' }), getTranslations({ locale, namespace: 'equipament' })]);
+  const marques = marquesDeCategoria(valida.data).map((m) => m.nom);
+  return metadades({
+    locale,
+    cami: `/botiga/${valida.data}`,
+    titol: t('botigaTitol', { categoria: t(`botiga.${valida.data}`) }),
+    descripcio: t('botigaDescripcio', { text: te(`categories.${valida.data}.text`), marques: marques.slice(0, 4).join(', ') }),
+  });
 }
 
 export default async function CategoriaBotiga({ params }: Params) {

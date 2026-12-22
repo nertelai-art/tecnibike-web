@@ -1,0 +1,51 @@
+.sobre {
+  display: grid;
+  gap: 32px clamp(32px, 6vw, 88px);
+  margin-top: clamp(48px, 7vw, 88px);
+}
+.sobre h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  max-width: 18ch;
+}
+.sobre h3 {
+  font-size: 22px;
+}
+.text {
+  margin-top: 18px;
+  max-width: 62ch;
+  color: var(--tinta-2);
+}
+.text a {
+  color: var(--blau-fosc);
+  font-weight: 700;
+}
+.preus {
+  align-self: start;
+  padding: 22px 24px;
+  border-radius: var(--radi);
+  background: var(--blanc);
+}
+.preus dl {
+  margin: 14px 0 0;
+}
+.preus dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linia);
+}
+.preus dd {
+  margin: 0;
+  font-weight: 800;
+}
+.preus p {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+@media (min-width: 860px) {
+  .sobre {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  }
+}

@@ -3,18 +3,16 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { Peu } from '@/components/Seccions';
 import { TextLegal } from '@/components/TextLegal';
 import { ACTUALITZAT_LEGAL, SECCIONS_AVIS_LEGAL } from '@/content/legal';
-import { routing, type Locale } from '@/i18n/routing';
+import { idioma, metadades } from '@/lib/seo';
 
 // El text és a `src/content/legal.ts` (9-12-2026). Substitueix la pàgina de la web antiga.
 
 type Params = { params: Promise<{ locale: string }> };
 
-const idioma = (locale: string): Locale => (routing.locales as readonly string[]).includes(locale) ? (locale as Locale) : routing.defaultLocale;
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'avisLegalPagina' });
-  return { title: `${t('titol')} · Tecnibike` };
+  const [t, ts] = await Promise.all([getTranslations({ locale, namespace: 'avisLegalPagina' }), getTranslations({ locale, namespace: 'seo' })]);
+  return metadades({ locale, cami: '/avis-legal', titol: `${t('titol')} · Tecnibike`, descripcio: ts('legalDescripcio', { titol: t('titol') }) });
 }
 
 export default async function AvisLegal({ params }: Params) {

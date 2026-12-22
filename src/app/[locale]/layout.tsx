@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import { Capcalera } from '@/components/Capcalera';
 import { routing } from '@/i18n/routing';
+import { URL_WEB } from '@/lib/seo';
 import '../globals.css';
 
 // Una sola família amb eix d'amplada: condensada per als titulars (com el «TCNBK» del logo) i
@@ -15,15 +16,13 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
-    title: t('titol'),
-    description: t('descripcio'),
-    alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])) },
-  };
-}
+// Només el que val per a totes. Les metadades de cada pàgina (canònica, idiomes…) les posa la pàgina amb
+// `metadades` (src/lib/seo.ts): si fossin aquí, les heretarien totes.
+export const metadata: Metadata = {
+  metadataBase: new URL(URL_WEB),
+  title: 'Tecnibike Costa Brava',
+  robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+};
 
 export const viewport: Viewport = { themeColor: '#f4f5f7' };
 

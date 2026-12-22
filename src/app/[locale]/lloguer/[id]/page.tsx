@@ -7,7 +7,13 @@ import { ReservaLloguer } from '@/components/reserva/ReservaLloguer';
 import { Peu } from '@/components/Seccions';
 import { Link } from '@/i18n/navigation';
 import { optimitzable } from '@/lib/imatges';
+import { DadesEstructurades } from '@/components/DadesEstructurades';
+import { SobreLloguer } from '@/components/reserva/SobreLloguer';
+import { FITXES_LLOGUER, tipusLloguer } from '@/content/fitxes-lloguer';
+import { molles, negoci, producteLloguer } from '@/lib/dades-estructurades';
 import { plataforma } from '@/lib/plataforma';
+import { formatEuros, preuMinimPerDia } from '@/lib/preus';
+import { idioma, metadades } from '@/lib/seo';
 import styles from '@/components/reserva/Reserva.module.css';
 
 type Params = { params: Promise<{ locale: string; id: string }> };
@@ -21,9 +27,19 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { id } = await params;
+  const { locale, id } = await params;
   const bici = await plataforma.bici(id);
-  return bici ? { title: `${bici.nom} · Tecnibike` } : {};
+  if (!bici) return {};
+  const t = await getTranslations({ locale, namespace: 'seo' });
+  const nom = FITXES_LLOGUER[tipusLloguer(bici)].nom[idioma(locale)];
+  // L'adreça és la d'ara de la bici, encara que s'hi hagi arribat per una de vella.
+  return metadades({
+    locale,
+    cami: `/lloguer/${bici.id}`,
+    titol: t('lloguerTitol', { nom, bici: bici.nom }),
+    descripcio: t('lloguerDescripcio', { nom, bici: bici.nom, preu: formatEuros(preuMinimPerDia(bici.tarifa), locale), talles: bici.talles.join(', ') }),
+    // La foto de la flota és una retallada: per compartir, la general.
+  });
 }
 
 export default async function FitxaLloguer({ params }: Params) {
@@ -39,6 +55,9 @@ export default async function FitxaLloguer({ params }: Params) {
   ]);
   if (!bici) notFound();
   const t = await getTranslations('reserva');
+  const tn = await getTranslations('nav');
+  const l = idioma(locale);
+  const fitxa = FITXES_LLOGUER[tipusLloguer(bici)];
   const inclou = ['revisada', 'talla', 'casc', 'kit'] as const;
 
   return (
@@ -76,7 +95,15 @@ export default async function FitxaLloguer({ params }: Params) {
               </section>
             }
           />
+          <SobreLloguer bici={bici} />
         </div>
+        <DadesEstructurades
+          nodes={[
+            negoci(),
+            producteLloguer(bici, l, bici.nom, bici.descripcio ?? fitxa.text[l]),
+            molles(l, [{ nom: tn('inici') }, { nom: bici.nom, cami: `/lloguer/${bici.id}` }]),
+          ]}
+        />
       </main>
       <Peu />
     </>

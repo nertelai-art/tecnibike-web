@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { CATEGORIES_EQUIPAMENT, FOTOS_EQUIPAMENT, marquesDeCategoria } from '@/content/equipament';
+import { PREGUNTES_PORTADA } from '@/content/preguntes';
+import type { BiciRuta, IdRuta } from '@/content/rutes';
 import type { Ressenya, Valoracio } from '@/lib/plataforma/esquema';
 import { Link } from '@/i18n/navigation';
-import { CORREU, enllacWhatsapp, TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
+import { CORREU, enllacWhatsapp, MAPS, TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
 import { AnatomiaTaller } from './anatomia/AnatomiaTaller';
 import { CarruselMarques } from './marques/CarruselMarques';
 import { MapaRutes } from './rutes/MapaRutes';
@@ -45,7 +47,7 @@ export function Taller() {
   );
 }
 
-export async function Rutes() {
+export async function Rutes({ bicis }: { bicis: Record<IdRuta, BiciRuta | null> }) {
   const t = await getTranslations('rutes');
   return (
     <section id="rutes" className={`seccio ${styles.rutes}`} aria-labelledby="rutes-titol">
@@ -55,7 +57,7 @@ export async function Rutes() {
           {t('titol')}
         </h2>
         <p className="intro">{t('intro')}</p>
-        <MapaRutes />
+        <MapaRutes bicis={bicis} />
         <a href="#visita" className="boto boto--clar">
           {t('guia')}
         </a>
@@ -190,16 +192,6 @@ export async function Ressenyes({ ressenyes, valoracio }: { ressenyes: Ressenya[
 
 export async function Preguntes() {
   const t = await getTranslations('faq');
-  const claus = ['talla', 'pedals', 'fianca', 'cancel', 'hotel', 'taller'] as const;
-  const dades = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: claus.map((c) => ({
-      '@type': 'Question',
-      name: t(`items.${c}.p`),
-      acceptedAnswer: { '@type': 'Answer', text: t(`items.${c}.r`).replace(/\*/g, '') },
-    })),
-  };
   return (
     <section className={`seccio ${styles.preguntes}`} aria-labelledby="faq-titol">
       <div className={`contenidor ${styles.preguntesGraella}`}>
@@ -207,7 +199,7 @@ export async function Preguntes() {
           {t('titol')}
         </h2>
         <div>
-          {claus.map((c) => (
+          {PREGUNTES_PORTADA.map((c) => (
             <details key={c} className={styles.pregunta}>
               <summary>
                 {t(`items.${c}.p`)}
@@ -218,7 +210,6 @@ export async function Preguntes() {
           ))}
         </div>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dades) }} />
     </section>
   );
 }
@@ -226,27 +217,6 @@ export async function Preguntes() {
 
 export async function Visita() {
   const t = await getTranslations('visita');
-  const negoci = {
-    '@context': 'https://schema.org',
-    '@type': 'BikeStore',
-    name: 'Tecnibike Costa Brava',
-    telephone: TELEFON,
-    email: CORREU,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: "Carrer de l'Empordà, 29",
-      postalCode: '17252',
-      addressLocality: 'Sant Antoni de Calonge',
-      addressRegion: 'Girona',
-      addressCountry: 'ES',
-    },
-    geo: { '@type': 'GeoCoordinates', latitude: 41.85028, longitude: 3.10828 },
-    openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '13:00' },
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '16:00', closes: '20:00' },
-    ],
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: 4.3, reviewCount: 123 },
-  };
   return (
     <section id="visita" className={`seccio ${styles.visita}`} aria-labelledby="visita-titol">
       <div className={`contenidor ${styles.visitaGraella}`}>
@@ -286,7 +256,7 @@ export async function Visita() {
           </dl>
           <a
             className="boto boto--clar"
-            href="https://www.google.com/maps/place/Tecnibike/@41.85028,3.10828,17z"
+            href={MAPS}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -297,7 +267,6 @@ export async function Visita() {
       <div className="contenidor">
         <MapaBotiga />
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(negoci) }} />
     </section>
   );
 }
