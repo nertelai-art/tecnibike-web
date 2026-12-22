@@ -10,7 +10,7 @@ describe('adreces de la web antiga', () => {
   it('cada pàgina de la web antiga porta a la seva equivalent en castellà', () => {
     expect(desti('/nosotros')).toBe('/es');
     expect(desti('/contacto')).toBe('/es#visita');
-    expect(desti('/alquiler-de-bicis')).toBe('/es#flota');
+    expect(desti('/alquiler-de-bicis')).toBe('/es/lloguer');
     expect(desti('/aviso-legal')).toBe('/es/avis-legal');
     expect(desti('/politica-de-privacidad')).toBe('/es/privacitat');
     expect(desti('/politica-de-cookies')).toBe('/es/galetes');

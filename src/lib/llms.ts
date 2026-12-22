@@ -1,8 +1,11 @@
 import { CATEGORIES_EQUIPAMENT } from '@/content/equipament';
+import { PAGINES_RUTES } from '@/content/pagines-rutes';
+import { rutes, surtDeLaBotiga } from '@/content/rutes';
 import { FITXES_LLOGUER, tipusLloguer } from '@/content/fitxes-lloguer';
 import type { BiciLloguer } from '@/lib/plataforma/esquema';
 import { CORREU, MAPS, TELEFON_VISIBLE } from './contacte';
 import { formatEuros, preuMinimPerDia } from './preus';
+import { formatKm } from './perfil';
 import { adreca } from './seo';
 
 /**
@@ -26,11 +29,12 @@ export function llms(flota: readonly BiciLloguer[]): string {
 
 ## Bike rental
 
+- [Bike hire in Sant Antoni de Calonge, Platja d'Aro and Palamós](${adreca('en', '/lloguer')}): prices for every bike, how it works and frequently asked questions.
 ${lloguer.join('\n')}
 
 ## Workshop
 
-- [Workshop](${adreca('en')}#taller): repairs and servicing for road, mountain and electric bikes, by appointment online or by phone.
+- [Workshop](${adreca('en', '/taller')}): services by component and prices, for road, mountain, gravel and electric bikes, by appointment online or by phone.
 
 ## Shop
 
@@ -39,6 +43,6 @@ ${CATEGORIES_EQUIPAMENT.map((c) => `- [Guide: ${{ cascs: 'helmets', ulleres: 'ey
 
 ## Routes
 
-- [Three routes from the shop](${adreca('en')}#rutes): Romanyà (road), Fitor (gravel) and Puig d'Arques (mountain), with map, distance and elevation.
+${rutes.map((r) => `- [${PAGINES_RUTES[r.id].en.titol}](${adreca('en', `/rutes/${r.id}`)}): ${formatKm(r.metres, 'en')} km, ${r.desnivell} m of climbing, starting ${surtDeLaBotiga(r) ? 'at the shop' : 'in Calonge'}. Map, elevation profile and GPX file.`).join('\n')}
 `;
 }

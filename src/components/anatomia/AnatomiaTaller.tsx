@@ -7,6 +7,7 @@
 // llarg, l'escena queda desmuntada i no es torna a reproduir.
 
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BotoCita } from '@/components/cita/BotoCita';
 import { ScrollVideo, type ScrollVideoFrame } from '@/components/video/ScrollVideo';
@@ -74,6 +75,9 @@ export function AnatomiaTaller() {
       <BotoCita className={`boto ${styles.cta}`}>
         {t('ctaCita')}
       </BotoCita>
+      <Link href="/taller" className={styles.enllacServeis}>
+        {tt('serveisPreus')}
+      </Link>
     </div>
   );
 

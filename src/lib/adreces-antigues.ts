@@ -9,7 +9,7 @@ export type Redireccio = { source: string; destination: string; permanent: true 
 export const REDIRECCIONS_WEB_ANTIGA: Redireccio[] = [
   { source: '/nosotros', destination: '/es', permanent: true },
   { source: '/contacto', destination: '/es#visita', permanent: true },
-  { source: '/alquiler-de-bicis', destination: '/es#flota', permanent: true },
+  { source: '/alquiler-de-bicis', destination: '/es/lloguer', permanent: true },
   { source: '/aviso-legal', destination: '/es/avis-legal', permanent: true },
   { source: '/politica-de-privacidad', destination: '/es/privacitat', permanent: true },
   { source: '/politica-de-cookies', destination: '/es/galetes', permanent: true },

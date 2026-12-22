@@ -1,5 +1,6 @@
 import { CATEGORIES_EQUIPAMENT } from '@/content/equipament';
 import { FITXES_MARQUES } from '@/content/fitxes-marques';
+import { rutes } from '@/content/rutes';
 import { routing } from '@/i18n/routing';
 import type { BiciLloguer, BiciVenda } from '@/lib/plataforma/esquema';
 import { adreca, idiomes } from './seo';
@@ -8,7 +9,10 @@ import { adreca, idiomes } from './seo';
 export function camins(flota: readonly Pick<BiciLloguer, 'id'>[], venda: readonly Pick<BiciVenda, 'id' | 'ficticia'>[]): string[] {
   return [
     '',
+    '/lloguer',
     ...flota.map((b) => `/lloguer/${b.id}`),
+    '/taller',
+    ...rutes.map((r) => `/rutes/${r.id}`),
     '/venda',
     ...venda.filter((b) => !b.ficticia).map((b) => `/venda/${b.id}`),
     ...CATEGORIES_EQUIPAMENT.map((c) => `/botiga/${c}`),

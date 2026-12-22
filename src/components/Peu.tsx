@@ -3,6 +3,7 @@ import { hasLocale } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { CATEGORIES_EQUIPAMENT } from '@/content/equipament';
 import { Link } from '@/i18n/navigation';
+import { rutes } from '@/content/rutes';
 import { routing } from '@/i18n/routing';
 import { CORREU, enllacWhatsapp, INSTAGRAM, TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
 import { enllacCreditNertel } from '@/lib/credit-nertel';
@@ -19,31 +20,42 @@ const COM_ARRIBAR = 'https://www.google.com/maps/dir/?api=1&destination=41.85028
 export async function Peu() {
   const t = await getTranslations('peu');
   const tv = await getTranslations('visita');
+  const tr = await getTranslations('rutes');
   const te = await getTranslations('equipament');
   const locale = await getLocale();
   const idioma = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
 
+  // Cada columna té un o més grups: les rutes van sota les bicis.
   const columnes = [
-    {
-      titol: t('bicis'),
-      enllacos: [
-        { href: '/#flota', text: t('lloguer') },
-        { href: '/venda', text: t('venda') },
-        { href: '/#rutes', text: t('rutes') },
-        { href: '/#marques', text: t('marques') },
-      ],
-    },
-    {
-      titol: t('taller'),
-      enllacos: [
-        { href: '/#taller', text: t('serveis') },
-        { href: '/taller/cita', text: t('cita') },
-      ],
-    },
-    {
-      titol: t('botiga'),
-      enllacos: CATEGORIES_EQUIPAMENT.map((c) => ({ href: `/botiga/${c}`, text: te(`categories.${c}.nom`) })),
-    },
+    [
+      {
+        titol: t('bicis'),
+        enllacos: [
+          { href: '/lloguer', text: t('lloguer') },
+          { href: '/venda', text: t('venda') },
+          { href: '/#marques', text: t('marques') },
+        ],
+      },
+      {
+        titol: t('rutes'),
+        enllacos: rutes.map((r) => ({ href: `/rutes/${r.id}`, text: tr(`llista.${r.id}.nom`) })),
+      },
+    ],
+    [
+      {
+        titol: t('taller'),
+        enllacos: [
+          { href: '/taller', text: t('serveis') },
+          { href: '/taller/cita', text: t('cita') },
+        ],
+      },
+    ],
+    [
+      {
+        titol: t('botiga'),
+        enllacos: CATEGORIES_EQUIPAMENT.map((c) => ({ href: `/botiga/${c}`, text: te(`categories.${c}.nom`) })),
+      },
+    ],
   ];
 
   return (
@@ -72,16 +84,20 @@ export async function Peu() {
         </div>
 
         <nav className={styles.mapa} aria-label={t('mapaWeb')}>
-          {columnes.map((columna) => (
-            <div key={columna.titol} className={styles.columna}>
-              <h2 className={styles.titol}>{columna.titol}</h2>
-              <ul>
-                {columna.enllacos.map((e) => (
-                  <li key={e.href}>
-                    <Link href={e.href}>{e.text}</Link>
-                  </li>
-                ))}
-              </ul>
+          {columnes.map((grups) => (
+            <div key={grups[0]!.titol} className={styles.columna}>
+              {grups.map((grup) => (
+                <div key={grup.titol} className={styles.grup}>
+                  <h2 className={styles.titol}>{grup.titol}</h2>
+                  <ul>
+                    {grup.enllacos.map((e) => (
+                      <li key={e.href}>
+                        <Link href={e.href}>{e.text}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           ))}
 

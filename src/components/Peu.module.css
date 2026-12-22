@@ -71,6 +71,10 @@
   color: var(--taronja);
 }
 
+.grup + .grup {
+  margin-top: 32px;
+}
+
 .columna ul {
   display: grid;
   gap: 10px;
