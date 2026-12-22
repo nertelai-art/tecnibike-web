@@ -212,6 +212,13 @@ Versions que **no** són l'última, i per què:
   (`src/content/fitxes-lloguer.ts`), i si la botiga posa una descripció a la plataforma surt a sobre. La bici de cada ruta
   es tria de la flota de debò (`bicisPerRuta`), no per un id escrit. **L'adreça d'una bici de lloguer surt del nom o del
   `sku`**: si la botiga els canvia, l'adreça vella pot donar 404 (pendent: redirigir-la per l'id del model).
+- **Pàgines per posicionar** (22-12-2026): `/[locale]/lloguer` (una sola per a tota la zona, no una per poble), `/[locale]/taller`
+  i `/[locale]/rutes/[id]`. Els textos llargs són a `src/content/pagina-lloguer.ts`, `pagina-taller.ts` i `pagines-rutes.ts` (els
+  missatges s'envien sencers al navegador); els preus, sempre de la plataforma. El que el client no ha confirmat hi porta `*`
+  (pressupost previ, avís per WhatsApp, terminis, bici recomanada de cada ruta). La cita s'obre a la mateixa pàgina del taller
+  (`DialegCita` hi és); `/taller/cita` segueix redirigint a la portada. El GPX (`/gpx/tecnibike-<id>.gpx`) surt del mateix
+  `rutes.json` que el mapa. **La ruta del Puig d'Arques surt de Calonge, no de la botiga**, i la de Fitor fa la segona pujada
+  d'anada i tornada. Si es tornen a calcular les rutes, una prova avisa si els textos ja no quadren.
 - **Dades de mostra:** tot el que és inventat porta `ficticia: true` a les dades i un `*` a la
   pàgina, amb la nota al peu. Abans de publicar, cap d'aquestes dades pot quedar sense confirmar.
 

@@ -1,6 +1,6 @@
 import { peca as esquemaPeca, type Peca } from '@/lib/plataforma/esquema';
 
-// La cita al taller es demana només al diàleg de la portada (DialegCita). Els botons «Demana cita»
+// La cita al taller es demana al diàleg (DialegCita), que és a la portada i a la pàgina del taller. Els botons «Demana cita»
 // l'obren si hi és; si no (una altra pàgina, o sense JavaScript), porten a la portada amb `?cita`, i
 // la portada obre el diàleg en carregar-se. L'adreça vella /taller/cita hi redirigeix.
 

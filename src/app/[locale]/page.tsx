@@ -43,7 +43,7 @@ export default async function Inici({ params }: Params) {
       <main>
         <Portada valoracio={valoracio} />
         <Flota flota={flota} venda={venda} />
-        <ComFunciona />
+        <ComFunciona ambEnllac />
         <Taller />
         <Rutes bicis={bicisPerRuta(flota)} />
         <Botiga />

@@ -1,0 +1,420 @@
+/* Pàgines de taller, lloguer i rutes: la capçalera clara, les dades, les taules i les targetes. Els blocs de
+   text (tipus, passos i preguntes) són els de la guia de la botiga (GuiaCategoria.module.css). */
+
+.pagina {
+  padding-bottom: var(--section);
+}
+
+.cap {
+  padding: calc(var(--header-h) + clamp(32px, 5vw, 64px)) 0 clamp(40px, 5vw, 72px);
+  background: var(--blanc);
+}
+.capGraella {
+  display: grid;
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.titol {
+  margin-top: 18px;
+  max-width: 17ch;
+  font-size: clamp(38px, 5.2vw, 72px);
+  text-wrap: balance;
+}
+.tornar {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-height: 44px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blau-fosc);
+}
+.botons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.ajuda {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+.fotoCap {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radi);
+}
+/* Les fotos de la flota són retallades o amb fons blanc: es fonen amb el fons de la capçalera. */
+.biciCap {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (min-width: 900px) {
+  .capGraella[data-foto] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.bloc {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.bloc > h2 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+.blocIntro {
+  margin-top: 14px;
+  max-width: 62ch;
+  color: var(--tinta-2);
+}
+
+/* ── Serveis del taller ── */
+
+.serveis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.servei {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--radi);
+  background: var(--blanc);
+}
+.servei h3 {
+  font-size: 26px;
+  line-height: 1.05;
+}
+.serveiPeca {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.serveiText {
+  font-size: 16px;
+  color: var(--tinta-2);
+}
+.serveiPeu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.preu {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Franja fosca (e-bikes, guia) ── */
+
+.franja {
+  display: grid;
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(56px, 7vw, 96px);
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: var(--radi);
+  background: var(--grafit);
+  color: rgb(255 255 255 / 0.82);
+}
+.franja h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  color: var(--blanc);
+}
+.franja p + p {
+  margin-top: 14px;
+}
+.franja :global(.boto) {
+  justify-self: start;
+  margin-top: 22px;
+}
+@media (min-width: 900px) {
+  .franja {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}
+
+/* ── Taules: de preus i de punts de pas ── */
+
+.taulaEmbolcall {
+  margin-top: 28px;
+  padding: 8px 24px;
+  border-radius: var(--radi);
+  background: var(--blanc);
+}
+.taula {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.taula th,
+.taula td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--linia);
+  text-align: right;
+}
+.taula th:first-child,
+.taula td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.taula tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.taula thead th {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+.taula tbody th {
+  font-weight: 700;
+}
+.taula tbody th a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--blau-fosc);
+}
+.taula tbody th small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+/* Al mòbil, cada bici és una fitxa amb els preus en dues columnes: la taula no hi cap sense retallar-se. */
+@media (max-width: 700px) {
+  .taulaPreus thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .taulaPreus tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linia);
+  }
+  .taulaPreus tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .taulaPreus tbody th {
+    grid-column: 1 / -1;
+    padding: 0 0 6px;
+    border: 0;
+    font-size: 18px;
+  }
+  .taulaPreus tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border: 0;
+    font-weight: 700;
+  }
+  .taulaPreus tbody td::before {
+    content: attr(data-nom);
+    font-weight: 400;
+    color: var(--tinta-2);
+  }
+  .taulaPreus tbody td[data-buit] {
+    display: none;
+  }
+}
+
+.nota {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+.inclou {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.inclou li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.inclou li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--taronja);
+}
+
+/* ── Targetes de ruta ── */
+
+.targetes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.targeta {
+  --color: var(--blau-fosc);
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 22px 24px;
+  border-radius: var(--radi);
+  background: var(--blanc);
+  box-shadow: inset 0 4px 0 var(--color);
+  text-decoration: none;
+  transition: translate 0.25s var(--ease);
+}
+.targeta:hover {
+  translate: 0 -3px;
+}
+.targeta strong {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 76;
+}
+.tipus {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color) 72%, black);
+}
+.xifres {
+  font-size: 15px;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Ruta ── */
+
+.dades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px clamp(28px, 5vw, 64px);
+  margin: 32px 0 0;
+}
+.dades dt {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.dades dd {
+  margin: 2px 0 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variation-settings: 'wdth' 80;
+  font-variant-numeric: tabular-nums;
+}
+
+.mapaRuta {
+  align-self: stretch;
+  display: grid;
+  min-height: clamp(340px, 56svh, 560px);
+  overflow: hidden;
+  border-radius: var(--radi);
+}
+.mapaRuta > * {
+  min-height: 0;
+}
+.perfilCaixa {
+  border-radius: var(--radi);
+  background: var(--blanc);
+}
+.perfilRuta {
+  padding: 24px;
+}
+.font {
+  padding: 0 24px 20px;
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.duesColumnes {
+  display: grid;
+  gap: 40px clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.duesColumnes h2 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+.duesColumnes h3 {
+  margin-top: 40px;
+  font-size: 26px;
+}
+.paragraf {
+  margin-top: 16px;
+  max-width: 62ch;
+  color: var(--tinta-2);
+}
+.avisos {
+  display: grid;
+  gap: 10px;
+  max-width: 62ch;
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--tinta-2);
+}
+.avisos li::marker {
+  color: var(--taronja);
+}
+@media (min-width: 900px) {
+  .duesColumnes {
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  }
+}
+
+.bici {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--radi);
+  background: var(--blanc);
+}
+.bici img {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.bici h2 {
+  font-size: 26px;
+}
+.biciNom {
+  font-size: 20px;
+  font-weight: 700;
+}
+.bici :global(.boto) {
+  justify-self: start;
+  margin-top: 10px;
+}

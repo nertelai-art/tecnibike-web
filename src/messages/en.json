@@ -125,7 +125,8 @@
         "titol": "Collect it and ride",
         "text": "At the shop we set it up for you. Your helmet will be ready."
       }
-    }
+    },
+    "enllac": "Prices for every bike and conditions"
   },
   "taller": {
     "situacio": "Workshop",
@@ -136,10 +137,11 @@
       "pressupost": "A quote before we touch anything",
       "cafe": "Coffee zone while you wait"
     },
-    "electrica": "E-bike diagnostics too"
+    "electrica": "E-bike diagnostics too",
+    "totsServeis": "All workshop services"
   },
   "rutes": {
-    "intro": "Three real routes starting from the shop, with their true track, distance and climbing. If you like, one of our guides will show you the way.",
+    "intro": "Three real routes through the Gavarres and along the coast, with their true track, distance and climbing. If you like, one of our guides will show you the way.",
     "bici": "Recommended bike",
     "mapa": "Map of the {nom} route",
     "errorMapa": "The map couldn't load. The route details are alongside.",
@@ -173,7 +175,8 @@
     "desnivell": "{m} m+",
     "situacio": "Routes",
     "titol": "The Costa Brava is the best gym.",
-    "guia": "I want a guided ride"
+    "guia": "I want a guided ride",
+    "veure": "See the route and get the GPX"
   },
   "equipament": {
     "situacio": "Gear",
@@ -370,7 +373,7 @@
     "rutes": "Local routes",
     "marques": "Brands",
     "taller": "Workshop",
-    "serveis": "Services and prices",
+    "serveis": "Workshop services",
     "cita": "Book a service",
     "botiga": "Shop",
     "visita": "Visit us",
@@ -803,7 +806,7 @@
   },
   "sobreLloguer": {
     "titol": "{nom} on the Costa Brava",
-    "ruta": "A good route for it, starting at the shop:",
+    "ruta": "A good route for it:",
     "preus": "Price per day",
     "nota": "Sizes: {talles}. Pick-up and return at the shop in Sant Antoni de Calonge."
   },

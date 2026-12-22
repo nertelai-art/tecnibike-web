@@ -1,4 +1,5 @@
 import type { BiciLloguer } from '@/lib/plataforma/esquema';
+import { distancia, perfil } from '@/lib/perfil';
 import dades from './rutes.json';
 
 // Rutes proposades des de la botiga. El traçat, la distància i el desnivell són reals: els calcula
@@ -35,6 +36,47 @@ export const rutes: Ruta[] = (dades as Omit<Ruta, 'bici' | 'color'>[]).map((ruta
 
 /** La botiga, punt de sortida de les rutes: [longitud, latitud]. */
 export const BOTIGA: [number, number] = [3.1084, 41.8501];
+
+/** El nom del fitxer GPX d'una ruta; es baixa de `/gpx/<fitxer>`. */
+export const fitxerGpx = (id: IdRuta) => `tecnibike-${id}.gpx`;
+
+/** Els pobles i cims per on passa cada ruta, per ordre: els mateixos punts de pas que scripts/rutes.mjs. */
+const PASSOS: Record<IdRuta, [nom: string, lon: number, lat: number][]> = {
+  gavarres: [
+    ['Calonge', 3.0748, 41.8622],
+    ['Romanyà de la Selva', 2.9845, 41.8532],
+    ["Santa Cristina d'Aro", 2.9975, 41.814],
+    ["Castell d'Aro", 3.0311, 41.8151],
+    ["Platja d'Aro", 3.0688, 41.8185],
+  ],
+  fitor: [
+    ['Vall-llobrega', 3.1263, 41.8793],
+    ['Santa Coloma de Fitor', 3.0868, 41.906],
+    ['Sant Cebrià dels Alls', 3.0147, 41.8871],
+    ['Calonge', 3.0748, 41.8622],
+  ],
+  arques: [
+    ["Puig d'Arques", 2.9972, 41.8891],
+    ['Sant Cebrià dels Alls', 3.0147, 41.8871],
+  ],
+};
+
+export type PuntDePas = { nom: string; metres: number; alt: number; lon: number; lat: number };
+
+/** On passa la ruta: el quilòmetre i l'alçada de cada punt de pas, llegits del traçat. */
+export function puntsDePas(ruta: Pick<Ruta, 'id' | 'punts' | 'metres'>): PuntDePas[] {
+  const p = perfil(ruta.punts);
+  // El traçat desat és simplificat i fa una mica menys: s'escala perquè l'últim quilòmetre quadri amb el total.
+  const escala = ruta.metres / (p.at(-1)?.d || 1);
+  return PASSOS[ruta.id].map(([nom, lon, lat]) => {
+    let i = 0;
+    for (let j = 1; j < ruta.punts.length; j++) if (distancia(ruta.punts[j]!, [lon, lat, 0]) < distancia(ruta.punts[i]!, [lon, lat, 0])) i = j;
+    return { nom, metres: p[i]!.d * escala, alt: p[i]!.alt, lon, lat };
+  });
+}
+
+/** Si la ruta surt de la porta de la botiga. La del Puig d'Arques surt de Calonge. */
+export const surtDeLaBotiga = (ruta: Pick<Ruta, 'punts'>) => distancia(ruta.punts[0]!, [...BOTIGA, 0]) < 200;
 
 export type BiciRuta = Pick<BiciLloguer, 'id' | 'nom'>;
 

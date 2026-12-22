@@ -15,7 +15,8 @@ import styles from './Seccions.module.css';
 
 // Seccions de l'inici que no necessiten JavaScript al navegador (excepte l'entrada discreta).
 
-export async function ComFunciona() {
+/** `ambEnllac`: a la portada, l'enllaç a la pàgina de lloguer. A la mateixa pàgina de lloguer no cal. */
+export async function ComFunciona({ ambEnllac = false }: { ambEnllac?: boolean }) {
   const t = await getTranslations('comFunciona');
   const passos = ['u', 'dos', 'tres'] as const;
   return (
@@ -33,6 +34,11 @@ export async function ComFunciona() {
             </Revela>
           ))}
         </ol>
+        {ambEnllac && (
+          <Link href="/lloguer" className="boto boto--clar">
+            {t('enllac')}
+          </Link>
+        )}
       </div>
     </section>
   );

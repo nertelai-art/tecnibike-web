@@ -125,7 +125,8 @@
         "titol": "Recógela y rueda",
         "text": "En la tienda te la ajustamos a tu medida. Te esperamos con el casco a punto."
       }
-    }
+    },
+    "enllac": "Precios de toda la flota y condiciones"
   },
   "taller": {
     "situacio": "Taller",
@@ -136,10 +137,11 @@
       "pressupost": "Presupuesto antes de tocar nada",
       "cafe": "Coffee zone mientras esperas"
     },
-    "electrica": "También diagnosis de e-bikes"
+    "electrica": "También diagnosis de e-bikes",
+    "totsServeis": "Todos los servicios del taller"
   },
   "rutes": {
-    "intro": "Tres rutas reales que salen de la tienda, con el trazado, la distancia y el desnivel de verdad. Si quieres, te las enseña uno de nuestros guías.",
+    "intro": "Tres rutas reales por las Gavarres y la costa, con el trazado, la distancia y el desnivel de verdad. Si quieres, te las enseña uno de nuestros guías.",
     "bici": "Bici recomendada",
     "mapa": "Mapa de la ruta {nom}",
     "errorMapa": "No se ha podido cargar el mapa. Los datos de la ruta están al lado.",
@@ -173,7 +175,8 @@
     "desnivell": "{m} m+",
     "situacio": "Rutas",
     "titol": "La Costa Brava es el mejor gimnasio.",
-    "guia": "Quiero una ruta guiada"
+    "guia": "Quiero una ruta guiada",
+    "veure": "Ver la ruta y descargar el GPX"
   },
   "equipament": {
     "situacio": "Equipamiento",
@@ -370,7 +373,7 @@
     "rutes": "Rutas por la zona",
     "marques": "Marcas",
     "taller": "Taller",
-    "serveis": "Servicios y precios",
+    "serveis": "Servicios del taller",
     "cita": "Pide cita",
     "botiga": "Tienda",
     "visita": "Visítanos",
@@ -803,7 +806,7 @@
   },
   "sobreLloguer": {
     "titol": "{nom} en la Costa Brava",
-    "ruta": "Ruta que le va bien, con salida desde la tienda:",
+    "ruta": "Ruta que le va bien:",
     "preus": "Precio por día",
     "nota": "Tallas: {talles}. Recogida y devolución en la tienda de Sant Antoni de Calonge."
   },

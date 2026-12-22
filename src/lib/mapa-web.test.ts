@@ -1,4 +1,5 @@
 import robots from '@/app/robots';
+import { rutes } from '@/content/rutes';
 import { flota } from '@/lib/plataforma/dades-prova';
 import { llms } from './llms';
 import { mapaWeb } from './mapa-web';
@@ -13,6 +14,11 @@ describe('sitemap, robots i llms.txt', () => {
     expect(new Set(adreces).size).toBe(adreces.length);
   });
 
+  it('hi ha el lloguer, el taller i les rutes', () => {
+    for (const l of ['ca', 'es', 'en', 'fr'])
+      expect(adreces).toEqual(expect.arrayContaining([`${URL_WEB}/${l}/lloguer`, `${URL_WEB}/${l}/taller`, ...rutes.map((r) => `${URL_WEB}/${l}/rutes/${r.id}`)]));
+  });
+
   it('les bicis de mostra no hi són', () => {
     expect(adreces.join()).not.toContain('mostra');
   });
@@ -24,6 +30,7 @@ describe('sitemap, robots i llms.txt', () => {
   it('llms.txt porta cada bici i cap condició sense confirmar', () => {
     const text = llms(flota);
     for (const b of flota) expect(text).toContain(`/en/lloguer/${b.id}`);
+    for (const cami of ['/lloguer', '/taller', ...rutes.map((r) => `/rutes/${r.id}`)]) expect(text).toContain(`${URL_WEB}/en${cami})`);
     expect(text).not.toMatch(/deposit|cancel|hotel|\*/i);
   });
 });

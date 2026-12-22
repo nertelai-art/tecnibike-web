@@ -125,7 +125,8 @@
         "titol": "Récupérez-le et roulez",
         "text": "En boutique, nous le réglons pour vous. Votre casque vous attend."
       }
-    }
+    },
+    "enllac": "Tarifs de tous les vélos et conditions"
   },
   "taller": {
     "situacio": "Atelier",
@@ -136,10 +137,11 @@
       "pressupost": "Un devis avant de toucher à quoi que ce soit",
       "cafe": "Coffee zone pendant l'attente"
     },
-    "electrica": "Diagnostic de VAE aussi"
+    "electrica": "Diagnostic de VAE aussi",
+    "totsServeis": "Tous les services de l’atelier"
   },
   "rutes": {
-    "intro": "Trois vrais parcours au départ de la boutique, avec leur tracé, leur distance et leur dénivelé réels. Si vous le souhaitez, un de nos guides vous les fait découvrir.",
+    "intro": "Trois vrais parcours dans les Gavarres et sur la côte, avec leur tracé, leur distance et leur dénivelé réels. Si vous le souhaitez, un de nos guides vous les fait découvrir.",
     "bici": "Vélo conseillé",
     "mapa": "Carte du parcours {nom}",
     "errorMapa": "La carte n'a pas pu se charger. Les données du parcours sont à côté.",
@@ -173,7 +175,8 @@
     "desnivell": "{m} m D+",
     "situacio": "Parcours",
     "titol": "La Costa Brava, la meilleure salle de sport.",
-    "guia": "Je veux une sortie guidée"
+    "guia": "Je veux une sortie guidée",
+    "veure": "Voir le parcours et télécharger le GPX"
   },
   "equipament": {
     "situacio": "Équipement",
@@ -370,7 +373,7 @@
     "rutes": "Itinéraires du coin",
     "marques": "Marques",
     "taller": "Atelier",
-    "serveis": "Services et tarifs",
+    "serveis": "Services de l’atelier",
     "cita": "Prendre rendez-vous",
     "botiga": "Boutique",
     "visita": "Venez nous voir",
@@ -803,7 +806,7 @@
   },
   "sobreLloguer": {
     "titol": "{nom} sur la Costa Brava",
-    "ruta": "Un parcours qui lui va bien, au départ du magasin :",
+    "ruta": "Un parcours qui lui va bien :",
     "preus": "Prix par jour",
     "nota": "Tailles : {talles}. Retrait et retour au magasin de Sant Antoni de Calonge."
   },

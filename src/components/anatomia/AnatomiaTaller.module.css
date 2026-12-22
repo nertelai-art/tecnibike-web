@@ -241,6 +241,12 @@
   --fons: #ff7a2a;
   box-shadow: 0 22px 46px -14px rgb(248 90 0 / 0.9);
 }
+.enllacServeis {
+  padding: 6px 0;
+  font-weight: 700;
+  color: var(--tinta);
+  text-underline-offset: 4px;
+}
 @keyframes halo {
   0%,
   100% {
