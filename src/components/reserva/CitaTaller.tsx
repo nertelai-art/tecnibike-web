@@ -6,11 +6,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useState, useSyncExternalStore, useTransition, type FormEvent } from 'react';
 import { consultarFranges, demanarCita, type ResultatReserva } from '@/app/[locale]/accions';
+import { textPreuServei } from '@/components/cita/preu-servei';
 import { ORDRE_PECES } from '@/components/anatomia/anatomia-fases';
 import { dataLocal, propersDiesOberts } from '@/lib/calendari';
 import { TELEFON, TELEFON_VISIBLE } from '@/lib/contacte';
 import type { CitaTaller as Cita, FranjaTaller, Peca, ServeiTaller } from '@/lib/plataforma/esquema';
-import { formatEuros } from '@/lib/preus';
 import styles from './Reserva.module.css';
 import cita from './Cita.module.css';
 import { enllacPrivacitat } from '@/components/EnllacPrivacitat';
@@ -172,11 +172,7 @@ export function CitaTaller({ serveis, pecaInicial }: Props) {
                     {/* El preu, el del catàleg de la plataforma; si la botiga no n'hi ha posat, cap. */}
                     {servei && (
                       <span>
-                        {servei.preu === null
-                          ? t('preuConsultar')
-                          : servei.preuBase === 'desDe'
-                            ? ta('desDe', { preu: formatEuros(servei.preu, locale) })
-                            : formatEuros(servei.preu, locale)}
+                        {textPreuServei(servei, { consultar: t('preuConsultar'), desDe: (preu) => ta('desDe', { preu }) }, locale)}
                         {servei.ficticia && <span className="mostra">*</span>}
                       </span>
                     )}
