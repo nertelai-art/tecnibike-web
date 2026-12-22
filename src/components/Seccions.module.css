@@ -360,6 +360,10 @@
   color: var(--blanc);
 }
 
+.visita .situacioClara {
+  color: var(--blanc);
+}
+
 .visitaGraella {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);

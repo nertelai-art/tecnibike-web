@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
-import { NutricioContingut, NutricioPortada } from '@/components/nutricio/NutricioPortada';
+import { NutricioPortada } from '@/components/nutricio/NutricioPortada';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Peu } from '@/components/Seccions';
 import { CATEGORIES_EQUIPAMENT, FOTOS_EQUIPAMENT, marquesDeCategoria } from '@/content/equipament';
@@ -86,11 +85,7 @@ export default async function CategoriaBotiga({ params }: Params) {
         )}
 
         {esNutricio && (
-          // La marca de l'adreça (?marca=…) només es llegeix al navegador: en una pàgina estàtica cal un
-          // límit de Suspense. Mentrestant (i a l'HTML del servidor), la pàgina sense marca triada.
-          <Suspense fallback={<NutricioContingut productes={nutricio} ambReserva={configuracio.nutricio.actiu} />}>
-            <NutricioPortada productes={nutricio} ambReserva={configuracio.nutricio.actiu} />
-          </Suspense>
+          <NutricioPortada productes={nutricio} ambReserva={configuracio.nutricio.actiu} />
         )}
 
         <div className="contenidor">

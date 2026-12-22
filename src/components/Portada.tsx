@@ -6,6 +6,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
+import { preload } from 'react-dom';
 import { BotoCita } from './cita/BotoCita';
 import type { Valoracio } from '@/lib/plataforma/esquema';
 import { useReducedMotion } from '@/lib/scroll-scene';
@@ -16,6 +17,8 @@ const ENTORNS = ['platja', 'poble', 'muntanya', 'costa'] as const;
 const INICI_ENTORN = [0, 4.4, 9.1, 13.8];
 
 export function Portada({ valoracio }: { valoracio: Valoracio }) {
+  // El primer fotograma és el que més triga a pintar-se: que es demani abans que el JavaScript i el vídeo.
+  preload('/video/hero-poster.webp', { as: 'image', fetchPriority: 'high' });
   const t = useTranslations('portada');
   const locale = useLocale();
   const reduced = useReducedMotion();

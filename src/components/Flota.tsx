@@ -201,7 +201,9 @@ export function Flota({ flota, venda = [] }: { flota: BiciLloguer[]; venda?: Bic
           </p>
         )}
 
-        <ul id={`${id}-graella`} ref={graella} className={styles.graella} role="tabpanel" data-sortint={sortint || undefined}>
+        {/* El panell és a part de la llista: un `ul` amb un altre paper deixa de ser una llista. */}
+        <div id={`${id}-graella`} role="tabpanel">
+        <ul ref={graella} className={styles.graella} data-sortint={sortint || undefined}>
           {mode === 'lloguer'
             ? visibles.map((bici, index) =>
                 // La primera vegada entren amb el scroll; després de canviar de categoria, esglaonades.
@@ -221,6 +223,7 @@ export function Flota({ flota, venda = [] }: { flota: BiciLloguer[]; venda?: Bic
                 </li>
               ))}
         </ul>
+        </div>
 
         {mode === 'lloguer' && (
         <details className={styles.tarifes}>

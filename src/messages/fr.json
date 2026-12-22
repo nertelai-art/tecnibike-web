@@ -16,7 +16,8 @@
     "menu": "Menu",
     "tancar": "Fermer le menu",
     "inici": "Tecnibike, accueil",
-    "idiomaActual": "Langue : {idioma}. Changer de langue"
+    "idiomaActual": "Langue : {idioma}. Changer de langue",
+    "truca": "Appeler le magasin : {telefon}"
   },
   "selector": {
     "etiqueta": "Location ou achat",
@@ -290,7 +291,6 @@
     "carrusel": "{n} marques du magasin",
     "pregunta": "Demander pour {marca} sur WhatsApp",
     "missatge": "Bonjour ! Avez-vous du matériel {marca} ?",
-    "veure": "Voir la marque {marca}",
     "mira": "Voir plus"
   },
   "botiga": {
@@ -690,7 +690,6 @@
     "veureMes": "Voir plus ({n})",
     "veureMenys": "Voir moins",
     "triaMarca": "Choisissez une marque",
-    "veureMarca": "{marca} : voir ses {n} produits",
     "productesN": "{n, plural, one {# produit} other {# produits}}",
     "triada": "Choisie",
     "mira": "La voir",

@@ -109,6 +109,8 @@ export function ScrollVideo({ clips, label, onFrame, offsetTop = 0, fade = 0.06,
     // Còpia per a la neteja: quan corri, React ja pot haver buidat la ref.
     const mounted = videos.current.slice();
     let disposed = false;
+    /** Els clips pesen uns quants megues: no es baixen fins que la secció és a prop de la pantalla. */
+    let near = false;
 
     const seek = (index: number, local: number) => {
       const video = videos.current[index];
@@ -128,7 +130,7 @@ export function ScrollVideo({ clips, label, onFrame, offsetTop = 0, fade = 0.06,
       const clip = clips[index];
       const slot = slots[index];
       const video = videos.current[index];
-      if (!clip || !slot || !video || slot.loading) return;
+      if (!near || !clip || !slot || !video || slot.loading) return;
       slot.loading = true;
 
       const onSeeked = () => {
@@ -218,11 +220,22 @@ export function ScrollVideo({ clips, label, onFrame, offsetTop = 0, fade = 0.06,
     measure();
     smoothed = target;
     apply(smoothed);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        near = true;
+        observer.disconnect();
+        apply(smoothed);
+      },
+      { rootMargin: "150% 0px" },
+    );
+    observer.observe(element);
     window.addEventListener("scroll", measure, { passive: true });
     window.addEventListener("resize", measure);
 
     return () => {
       disposed = true;
+      observer.disconnect();
       window.removeEventListener("scroll", measure);
       window.removeEventListener("resize", measure);
       if (raf) cancelAnimationFrame(raf);
@@ -270,8 +283,7 @@ export function ScrollVideo({ clips, label, onFrame, offsetTop = 0, fade = 0.06,
                   src={clip.poster}
                   alt=""
                   style={cover}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "auto"}
+                  loading="lazy"
                   decoding="async"
                 />
               </picture>

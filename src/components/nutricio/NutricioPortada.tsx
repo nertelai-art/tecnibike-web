@@ -13,8 +13,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { nomSabor as nomSaborDe } from '@/lib/nom-traduit';
-import { useSearchParams } from 'next/navigation';
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { Link } from '@/i18n/navigation';
 import { MARQUES } from '@/content/marques';
 import { colorSabor, descripcioDe, destacats, imatgeDe, ORDRE_MARQUES, temaDe } from '@/content/nutricio';
@@ -58,13 +57,20 @@ type Props = {
   ambReserva: boolean;
 };
 
-/** Amb la marca de l'adreça (`?marca=…`). Va dins d'un `<Suspense>` amb `NutricioContingut` de reserva. */
+const senseAvisos = () => () => {};
+const marcaDeLAdreca = () => new URLSearchParams(window.location.search).get('marca');
+
+/**
+ * Amb la marca de l'adreça (`?marca=…`). Al servidor no se sap i surten totes. No es fa servir
+ * `useSearchParams`: vol un `<Suspense>`, i en hidratar es tornava a crear tota la pàgina encara que
+ * l'adreça no portés cap marca (el text principal es pintava dues vegades).
+ */
 export function NutricioPortada(props: Props) {
-  const demanada = useSearchParams().get('marca');
+  const demanada = useSyncExternalStore(senseAvisos, marcaDeLAdreca, () => null);
   return <NutricioContingut key={demanada ?? ''} {...props} marcaInicial={demanada} />;
 }
 
-export function NutricioContingut({ productes, ambReserva, marcaInicial = null }: Props & { marcaInicial?: string | null }) {
+function NutricioContingut({ productes, ambReserva, marcaInicial = null }: Props & { marcaInicial?: string | null }) {
   const t = useTranslations('nutricio');
   const tb = useTranslations('botigaCategoria');
   const te = useTranslations('equipament');
@@ -127,7 +133,6 @@ export function NutricioContingut({ productes, ambReserva, marcaInicial = null }
                   type="button"
                   className={styles.rajola}
                   aria-pressed={marca === m}
-                  aria-label={t('veureMarca', { marca: m, n: seus.length })}
                   data-apagada={(marca !== null && marca !== m) || undefined}
                   style={{ '--marca': tema.fons, '--marca-text': tema.text, '--marca-accent': tema.accent, '--i': i } as CSSProperties}
                   onClick={() => triaDelHero(m)}
@@ -135,7 +140,7 @@ export function NutricioContingut({ productes, ambReserva, marcaInicial = null }
                   <span className={styles.rajolaCap}>
                     {logo ? (
                       // eslint-disable-next-line @next/next/no-img-element -- logos petits retallats
-                      <img src={`/img/marques/${logo}`} alt="" className={styles.rajolaLogo} />
+                      <img src={`/img/marques/${logo}`} alt={m} className={styles.rajolaLogo} />
                     ) : (
                       <span className={styles.rajolaNom}>{m}</span>
                     )}
@@ -149,7 +154,7 @@ export function NutricioContingut({ productes, ambReserva, marcaInicial = null }
                         <span key={p.id} className={styles.rajolaPeca} style={{ '--j': j } as CSSProperties}>
                           {img ? (
                             // eslint-disable-next-line @next/next/no-img-element -- retalls petits amb transparència
-                            <img src={img} alt="" loading="lazy" decoding="async" />
+                            <img src={img} alt="" loading={i < 2 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} decoding="async" />
                           ) : (
                             <Paquet marca={p.marca} nom={p.nom} tipus={p.tipus} sabor={p.sabors[0]!.id} nomSabor={p.sabors[0]!.nom} />
                           )}
@@ -159,7 +164,7 @@ export function NutricioContingut({ productes, ambReserva, marcaInicial = null }
                   </span>
                   <span className={styles.rajolaPeu}>
                     <span>{t('productesN', { n: seus.length })}</span>
-                    <span className={styles.rajolaEstat} aria-hidden="true">
+                    <span className={styles.rajolaEstat}>
                       {marca === m ? `✓ ${t('triada')}` : t('mira')}
                     </span>
                   </span>
@@ -221,12 +226,12 @@ export function NutricioContingut({ productes, ambReserva, marcaInicial = null }
                 </div>
                 <div className={styles.dades}>
                   <p className={styles.marca}>{p.marca}</p>
-                  <h3 className={styles.nom}>
+                  <h2 className={styles.nom}>
                     {/* Tota la targeta obre la fitxa: el botó s'estira per sobre (::after); els sabors queden a sobre. */}
                     <button type="button" className={styles.obrir} aria-haspopup="dialog" onClick={() => setObert(p.id)}>
                       {p.nom}
                     </button>
-                  </h3>
+                  </h2>
                   <p className={styles.xifres}>
                     {p.format}
                     {p.carbohidratsG !== undefined && <> · {t('carbohidrats', { g: p.carbohidratsG })}</>}

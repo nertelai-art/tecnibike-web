@@ -16,7 +16,8 @@
     "menu": "Menú",
     "tancar": "Tanca el menú",
     "inici": "Tecnibike, inici",
-    "idiomaActual": "Idioma: {idioma}. Canvia d’idioma"
+    "idiomaActual": "Idioma: {idioma}. Canvia d’idioma",
+    "truca": "Truca a la botiga: {telefon}"
   },
   "selector": {
     "etiqueta": "Lloguer o compra",
@@ -290,7 +291,6 @@
     "carrusel": "{n} marques de la botiga",
     "pregunta": "Pregunta per {marca} per WhatsApp",
     "missatge": "Hola! Teniu material de {marca}?",
-    "veure": "Mira la marca {marca}",
     "mira": "Mira-la"
   },
   "botiga": {
@@ -690,7 +690,6 @@
     "veureMes": "Veure'n més ({n})",
     "veureMenys": "Veure'n menys",
     "triaMarca": "Tria una marca",
-    "veureMarca": "{marca}: mira’n els {n} productes",
     "productesN": "{n, plural, one {# producte} other {# productes}}",
     "triada": "Triada",
     "mira": "Mira-la",
